@@ -107,7 +107,12 @@ a.gray:hover>img{filter:none}
 .tall{grid-row:span 2;aspect-ratio:auto}
 /* WELCOME */
 .welcome{min-height:calc(100vh - var(--nav));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-block:44px;text-align:center}
-.welcome h1{font:800 clamp(56px,10vw,140px)/.88 var(--f-display);letter-spacing:-.065em}
+.welcome h1{font:800 clamp(34px,10vw,150px)/.95 var(--f-display);letter-spacing:-.06em;white-space:nowrap}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.cats button{font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:8px 13px;cursor:pointer;transition:color .15s,border-color .15s}
+.cats button:hover{color:var(--ink);border-color:var(--ink)}
+.cats button.on{background:var(--ink);color:#000;border-color:var(--ink)}
+.cats+.cards{margin-top:14px}
 .welcome h1 span{color:var(--accent)}
 .welcome .lede{max-width:36ch;margin:4px auto 0;font-size:clamp(18px,2vw,25px)}
 .welcome .meta{font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -207,16 +212,17 @@ body.cv .xh,body.cv .xy{opacity:1}
 <header class="hero" id="top">
   <div class="welcome px">
     <span class="mono">Portfolio · 2026</span>
-    <h1>JEROME<br>EID<span>.</span></h1>
+    <h1>JEROME EID<span>.</span></h1>
     <p class="lede">I build AI tools for the built environment, from Grasshopper definitions to computer-vision apps.</p>
     <p class="meta">Architect · Computational designer · MAAI, IAAC Barcelona</p>
+    <div class="cats" role="group" aria-label="Project categories"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="ai">Applied AI</button><button type="button" data-f="comp">Computational design</button><button type="button" data-f="arch">Architecture &amp; rendering</button></div>
     <div class="cards">
-      <a class="card" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>01</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>
-      <a class="card" href="#neural-lab"><img src="media/neural_lab_poster.jpg" alt=""><span class="cap"><i>02</i><b>Neural Lab</b><small>Weld X-ray defect detection</small></span></a>
-      <a class="card" href="#gribble"><video src="media/gb/rhino_collapse.mp4" poster="media/gb/rhino_collapse_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>03</i><b>Gribble</b><small>Structural heatmap and collapse</small></span></a>
-      <a class="card" href="#coursework"><img src="media/cw_unsup.jpg" alt=""><span class="cap"><i>04</i><b>Coursework</b><small>AI Methods I, four methods, one city</small></span></a>
-      <a class="card" href="#archive"><img src="media/vz/G1eaaa.webp" alt=""><span class="cap"><i>05</i><b>Archive</b><small>Visualisation and concept work</small></span></a>
-      <a class="card txt" href="#about"><span class="cap"><i>06</i><b>About</b><small>Background, skills and contact</small></span></a>
+      <a class="card" data-cat="ai" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Applied AI</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>
+      <a class="card" data-cat="ai" href="#neural-lab"><img src="media/neural_lab_poster.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Neural Lab</b><small>Weld X-ray defect detection</small></span></a>
+      <a class="card" data-cat="comp" href="#gribble"><video src="media/gb/rhino_collapse.mp4" poster="media/gb/rhino_collapse_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Computational design</i><b>Gribble</b><small>Structural heatmap and collapse</small></span></a>
+      <a class="card" data-cat="ai" href="#coursework"><img src="media/cw_unsup.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Coursework</b><small>AI Methods I, four methods, one city</small></span></a>
+      <a class="card" data-cat="arch" href="#archive"><img src="media/vz/G1eaaa.webp" alt=""><span class="cap"><i>Architecture &amp; rendering</i><b>Archive</b><small>Visualisation and concept work</small></span></a>
+      <a class="card txt" data-cat="about" href="#about"><span class="cap"><i>Profile</i><b>About</b><small>Background, skills and contact</small></span></a>
     </div>
     <p class="wl"><a href="https://github.com/jeromgeid-ui">GitHub ↗</a><a href="https://www.linkedin.com/in/jerome-eid-83220b128">LinkedIn ↗</a><a href="https://jeromeeid.artstation.com">ArtStation ↗</a></p>
   </div>
@@ -530,6 +536,17 @@ body.cv .xh,body.cv .xy{opacity:1}
 })();
 </script>
 
+<script>
+/* welcome page: filter project cards by category */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.cats button')),cards=[].slice.call(document.querySelectorAll('.card'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    btns.forEach(function(x){x.classList.toggle('on',x===b);});
+    cards.forEach(function(c){var k=c.getAttribute('data-cat');c.hidden=!(f==='all'||k===f);});
+  });});
+})();
+</script>
 <script>
 /* one project at a time: home shows the intro; a nav link shows only that section */
 (function(){

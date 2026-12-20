@@ -1,0 +1,514 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jerome Eid — Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Studio-showcase layout: pure black, 1px grid lines, a sticky spec sheet beside each project, media tiles carry the work, one hot accent. */
+:root{
+  --bg:#000; --tile:#0b0b0b; --ink:#f2f2f2; --muted:#8a8a8a; --dim:#555; --line:#262626; --line2:#3a3a3a;
+  --accent:#ff4d00;
+  --low:#3fbf7f; --med:#f0b43c; --high:#ff5a43;
+  --f-display:"Geist","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
+  --nav:52px; color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#000;--tile:#0b0b0b;--ink:#f2f2f2;--muted:#8a8a8a;--line:#262626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--tile:#0b0b0b;--ink:#f2f2f2;--muted:#8a8a8a;--line:#262626;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.38 var(--f-display);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.px{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font:500 11px/1.4 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:800 21px/1 var(--f-display);letter-spacing:-.04em}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-weight:600;font-size:14.5px}
+.nav-links a{color:var(--ink);transition:color .15s}
+.nav-links a sup{font:500 9.5px var(--f-mono);color:var(--muted);margin-left:2px}
+.nav-links a:hover,.nav-links a.on{color:var(--accent)}
+.nav-cta{font-weight:600;font-size:14.5px}
+.nav-cta:hover{color:var(--accent)}
+.dots{color:var(--dim);letter-spacing:3px;margin-right:14px;font-size:12px}
+@media (max-width:900px){.nav-links{display:none}}
+
+/* HERO */
+.hero{border-bottom:1px solid var(--line)}
+.hero-top{display:grid;grid-template-columns:minmax(280px,380px) 1fr;border-bottom:1px solid var(--line)}
+.hero-side{padding-block:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero-main{padding:22px 0 26px 22px;padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.hero h1{font:800 clamp(52px,10.5vw,168px)/.84 var(--f-display);letter-spacing:-.065em}
+.hero h1 span{color:var(--accent)}
+.lede{font:600 clamp(19px,2.2vw,28px)/1.18 var(--f-display);letter-spacing:-.025em;max-width:26ch;margin-top:22px}
+.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px;padding-block:8px}
+.strip .tile{aspect-ratio:auto;height:clamp(180px,24vw,320px)}
+@media (max-width:900px){.hero-top{grid-template-columns:1fr}.hero-side{border-right:0;border-bottom:1px solid var(--line)}.hero-main{padding-left:max(16px,env(safe-area-inset-left,0px))}.strip{grid-template-columns:1fr 1fr}.strip .tile{height:42vw}}
+
+/* SPEC TABLE */
+.spec{margin:0;display:flex;flex-direction:column}
+.spec>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.spec>div:last-child{border-bottom:1px solid var(--line)}
+.spec dt{color:var(--muted);font-weight:500}
+.spec dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.spec dd a{border-bottom:1px solid var(--line2)}
+.spec dd a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* CASE: sticky spec sheet + media grid */
+.case{display:grid;grid-template-columns:minmax(280px,380px) 1fr;border-bottom:1px solid var(--line)}
+.side{border-right:1px solid var(--line);min-width:0}
+.side-in{position:sticky;top:var(--nav);padding-block:22px 28px;display:flex;flex-direction:column;gap:18px}
+.back{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.back b{color:var(--accent);font:500 11px var(--f-mono)}
+.side h2{font:800 clamp(38px,4.4vw,58px)/.9 var(--f-display);letter-spacing:-.055em}
+.side p{font-size:16.5px;line-height:1.36}
+.motto{color:var(--accent);font-weight:700!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--line2);padding:4px 8px;color:var(--muted)}
+.chips .c1{border-color:var(--low);color:var(--low)}.chips .c2{border-color:var(--med);color:var(--med)}.chips .c3{border-color:var(--high);color:var(--high)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 14px var(--f-display);background:var(--ink);color:#000;padding:10px 14px;display:inline-flex;gap:8px;align-items:center;transition:background .15s,color .15s}
+.btn:hover{background:var(--accent);color:#000}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.media{padding:8px;padding-right:max(8px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-content:start;min-width:0}
+.s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+@media (max-width:900px){
+  .case{grid-template-columns:1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line)}
+  .side-in{position:static}
+  .media{padding-left:max(8px,env(safe-area-inset-left,0px));grid-template-columns:1fr 1fr}
+  .s6,.s4{grid-column:span 2}.s3,.s2{grid-column:span 1}
+}
+@media (max-width:520px){.media{grid-template-columns:1fr}.s6,.s4,.s3,.s2{grid-column:span 1}}
+
+/* TILES */
+.tile{position:relative;display:block;background:var(--tile);border:1px solid var(--line);overflow:hidden;min-width:0;aspect-ratio:4/3;transition:border-color .2s}
+a.tile:hover,.tile:focus-visible{border-color:var(--line2)}
+.tile>img,.tile>video,.tile>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.tile.cover>img,.tile.cover>video{object-fit:cover}
+.tile.wide{aspect-ratio:16/10}
+.tile.pano{aspect-ratio:4/1}
+.lab{position:absolute;left:10px;bottom:9px;right:10px;z-index:2;font:500 10.5px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:#cfcfcf;pointer-events:none;display:flex;justify-content:space-between;gap:8px}
+.lab i{font-style:normal;color:var(--accent)}
+.tile .lab span{background:rgba(0,0,0,.72);padding:3px 6px}
+a.tile .arrow{opacity:0;transition:opacity .2s}
+a.tile:hover .arrow{opacity:1}
+.gray>img{filter:grayscale(1) contrast(1.05);transition:filter .4s}
+a.gray:hover>img{filter:none}
+.paper{background:#f2f2f2}
+.paper>img{padding:10px}
+
+.tall{grid-row:span 2;aspect-ratio:auto}
+@media (max-width:900px){.tall{grid-row:auto;aspect-ratio:9/16;max-height:640px}}
+/* STAT TILES */
+.stat{background:var(--tile);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;min-width:0}
+.stat b{font:800 clamp(34px,3.6vw,54px)/.9 var(--f-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.42em;color:var(--muted);letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:var(--muted);line-height:1.3}
+
+/* ARCHIVE tiles: line drawing, render on hover */
+.arch{aspect-ratio:3/4}
+.arch svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s}
+.arch img{object-fit:cover!important;opacity:0;transform:scale(1.04);transition:opacity .35s,transform .6s}
+.arch:hover img,.arch:focus-visible img{opacity:1;transform:none}
+.arch:hover svg,.arch:focus-visible svg{opacity:0}
+@media (hover:none){.arch img{opacity:1;transform:none}.arch svg{opacity:0}}
+
+/* LISTS */
+.rows{border:1px solid var(--line);background:var(--tile);min-width:0}
+.rows h4{margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:flex;justify-content:space-between}
+.rows ul{list-style:none;margin:0;padding:0}
+.rows li{border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.rows li>*{display:flex;align-items:center;gap:12px;padding:12px 14px;font-weight:600;min-width:0}
+.rows li a:hover{color:var(--accent)}
+.rows .o{width:16px;height:16px;border-radius:50%;background:#2b2b2b;flex:none}
+.rows .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .m{font:500 10.5px var(--f-mono);color:var(--muted);text-transform:uppercase}
+.bio{font:700 clamp(21px,2.3vw,32px)/1.12 var(--f-display);letter-spacing:-.04em;padding:18px 16px 28px;border:1px solid var(--line);background:var(--tile)}
+.bio em{font-style:normal;color:var(--accent)}
+
+/* FOOTER */
+footer{padding-block:40px 28px}
+.big{font:800 clamp(56px,13vw,210px)/.82 var(--f-display);letter-spacing:-.07em;display:block}
+.big:hover{color:var(--accent)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.foot .links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.foot .links a:hover{color:var(--accent)}
+.copy{font:500 12px var(--f-mono);background:none;border:1px solid var(--line2);color:var(--ink);padding:8px 12px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+
+/* COMPUTER-VISION LAYER: detector box, crosshair, scan lines */
+.det{position:fixed;left:0;top:0;width:0;height:0;z-index:30;pointer-events:none;opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.det.on{opacity:1}
+.det i{position:absolute;width:14px;height:14px;border:2px solid var(--accent)}
+.det i:nth-child(1){left:-3px;top:-3px;border-right:0;border-bottom:0}
+.det i:nth-child(2){right:-3px;top:-3px;border-left:0;border-bottom:0}
+.det i:nth-child(3){left:-3px;bottom:-3px;border-right:0;border-top:0}
+.det i:nth-child(4){right:-3px;bottom:-3px;border-left:0;border-top:0}
+.det b{position:absolute;left:-3px;top:-23px;font:500 10.5px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.04em;background:var(--accent);color:#000;padding:4px 6px;white-space:nowrap}
+.xh{position:fixed;z-index:29;pointer-events:none;background:rgba(255,77,0,.28);opacity:0;transition:opacity .2s}
+.xh.v{top:0;bottom:0;width:1px}.xh.h{left:0;right:0;height:1px}
+.xy{position:fixed;z-index:31;pointer-events:none;font:500 10px var(--f-mono);color:var(--accent);opacity:0;transition:opacity .2s;white-space:nowrap}
+body.cv .xh,body.cv .xy{opacity:1}
+.det,.xh,.xy{display:none!important}
+.tile::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(255,77,0,.0) 60%,rgba(255,77,0,.22) 98%,var(--accent) 100%);opacity:0}
+.tile:hover::after{opacity:0}
+@keyframes scan{from{top:-30%}to{top:100%}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hud{position:absolute;right:10px;top:9px;z-index:2;font:500 10px var(--f-mono);color:#9a9a9a;background:rgba(0,0,0,.6);padding:2px 5px;pointer-events:none}
+.rec{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tile:hover::after{animation:none;opacity:0}.rv{opacity:1;transform:none}.rec{animation:none}}
+</style>
+
+<div class="det" id="det" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="xh v" id="xv" aria-hidden="true"></div><div class="xh h" id="xhh" aria-hidden="true"></div><div class="xy" id="xy" aria-hidden="true"></div>
+<nav class="px" aria-label="Main">
+  <a class="brand" href="#top">jerome eid<span>.</span></a>
+  <div class="nav-links">
+    <a href="#second-look">Second Look</a>
+    <a href="#neural-lab">Neural Lab</a>
+    <a href="#gribble">Gribble</a>
+    <a href="#coursework">Coursework<sup>(4)</sup></a>
+    <a href="#archive">Archive<sup>(10)</sup></a>
+    <a href="#about">About</a>
+  </div>
+  <span><span class="dots" aria-hidden="true">·····</span><a class="nav-cta" id="nav-mail" href="#contact">Contact Me</a></span>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-top">
+    <div class="hero-side px">
+      <span class="mono">Portfolio · 2026</span>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Architect · Computational designer</dd></div>
+        <div><dt>Now</dt><dd>MAAI · IAAC Barcelona, 2026–27</dd></div>
+        <div><dt>Before</dt><dd>Senior Architect, Plan Libre International · 4 yrs</dd></div>
+        <div><dt>Based</dt><dd>Barcelona</dd></div>
+        <div><dt>Links</dt><dd id="hero-links"></dd></div>
+      </dl>
+    </div>
+    <div class="hero-main">
+      <h1>Jerome<br>Eid<span>.</span></h1>
+      <p class="lede">I build AI tools for the built environment, from Grasshopper definitions to computer-vision apps.</p>
+    </div>
+  </div>
+  <div class="strip px">
+    <a class="tile cover" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Second Look: one case on the resident's phone and on the expert's wall"></video><span class="lab"><span>01 · Second Look</span><span class="arrow">↓</span></span></a>
+    <a class="tile cover" href="#neural-lab"><video src="media/neural_lab_demo.mp4" poster="media/neural_lab_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="NEURAL / LAB demo"></video><span class="lab"><span>02 · Neural / Lab</span><span class="arrow">↓</span></span></a>
+    <a class="tile gray paper" href="#coursework"><img src="media/cw_unsup.jpg" alt="Facade typologies on the map of New York"><span class="lab"><span>04 · Coursework</span><span class="arrow">↓</span></span></a>
+    <a class="tile cover" href="#gribble"><video src="media/gb/rhino_collapse.mp4" poster="media/gb/rhino_collapse_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gribble: a concrete building collapsing in the Rhino viewport"></video><span class="lab"><span>Gribble</span><span class="arrow">↓</span></span></a>
+  </div>
+</header>
+
+<main>
+<!-- 01 SECOND LOOK -->
+<section class="case" id="second-look" aria-labelledby="sl-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>01 — Studio project</span><b>2026/27</b></div>
+    <h2 id="sl-h">Second Look</h2>
+    <dl class="spec">
+      <div><dt>Context</dt><dd>IAAC MaAI Research Studio "Operable Futures"</dd></div>
+      <div><dt>Year</dt><dd>2026/27 · academic team project</dd></div>
+      <div><dt>Team</dt><dd>Jerome Eid &amp; Luis Sebastian Wulf</dd></div>
+      <div><dt>Type</dt><dd>Crack triage app<br>Computer vision<br>Human-in-the-loop</dd></div>
+      <div><dt>Link</dt><dd><a id="featured-link" href="#">GitHub repository ↗</a></dd></div>
+    </dl>
+    <p class="motto">The model measures, rules decide, an expert confirms.</p>
+    <p>Residents of old concrete buildings see cracks every day but can't tell a harmless one from a warning sign, and there are too few experts to look at them all.</p>
+    <p>Ageing concrete homes crack, and residents can't tell a harmless crack from a warning sign. A resident finds their building on a 3D map, answers about twelve picture questions and takes two phone photos: the crack with a bank card beside it for scale, and the whole column, beam or wall. In about a minute the app returns an answer with its reason.</p>
+    <p>Models only observe: they find the crack, measure its width in millimetres and flag anomalies. A written risk matrix decides the level. On the expert wall, a globe of every shared case sorted by urgency, an expert reviews each Category 3 and every "not sure yet" case, can correct the detections and confirms the result. It never says a building is safe.</p>
+    <div class="chips" aria-label="The five answers"><span>Retake</span><span>Not sure yet</span><span class="c1">Cat 1 · monitor</span><span class="c2">Cat 2 · advice + recheck</span><span class="c3">Cat 3 · expert confirms</span></div>
+    <div class="chips"><span>U-Net · ResNet-34</span><span>SAM 3.1</span><span>ConvNeXt</span><span>Autoencoder</span><span>Rhino + Grasshopper</span><span>Streamlit</span></div>
+  </div></aside>
+  <div class="media">
+    <div class="tile wide s6"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="One case on two screens: the resident sends it from the phone, the expert opens it from the globe on a laptop"></video><span class="lab"><span>One case, two screens · resident phone to expert wall</span></span></div>
+    <div class="tile tall s2"><video src="media/sl/resident.mp4" poster="media/sl/resident_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="The resident's phone app: building on the map, questions, two photos, and the answer"></video><span class="lab"><span>Resident app</span></span></div>
+    <div class="tile wide s4"><video src="media/sl/expert.mp4" poster="media/sl/expert_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="The expert wall: a globe of cases coloured by level, sorted by risk"></video><span class="lab"><span>Expert wall · cases sorted by risk</span></span></div>
+    <div class="tile wide s4"><video src="media/sl/corrects.mp4" poster="media/sl/corrects_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="The expert removes a pipe the model mistook for a crack, draws a missed crack and confirms the case"></video><span class="lab"><span>The expert corrects the model, then confirms</span></span></div>
+    <div class="stat s2"><b>3 <small>of 76</small></b><span>real cracks missed by crack model v5 (v4 missed 9)</span></div>
+    <div class="stat s2"><b>0</b><span>Category 3 cases missed on 96 real cases, checked against the team's own levels (not yet expert-labelled)</span></div>
+    <div class="stat s2"><b>0</b><span>times it answers "safe". Every answer names its rule</span></div>
+    <a class="tile pano s6" href="media/sl/example_wall_epfl.jpg" target="_blank" rel="noopener"><img src="media/sl/example_wall_epfl.jpg" alt="An earthquake-cracked wall: close-up traced, facade with the wall in blue, and the facade read by SAM 3.1" loading="lazy"><span class="lab"><span>On a real building · read by SAM 3.1 · EPFL photos, CC BY 4.0</span><span class="arrow">↗</span></span></a>
+    <a class="tile s3" style="aspect-ratio:7/8" href="media/sl/three_models_field.jpg" target="_blank" rel="noopener"><img src="media/sl/three_models_field.jpg" alt="Ten Barcelona field cases, each shown three ways: U-Net crack traces, SAM 3.1 element parts, ConvNeXt element and spalling" loading="lazy"><span class="lab"><span>Three models, ten field cases · spalling not yet reliable</span><span class="arrow">↗</span></span></a>
+    <a class="tile s3" style="aspect-ratio:7/8" href="media/sl/crack_movement_v2.jpg" target="_blank" rel="noopener"><img src="media/sl/crack_movement_v2.jpg" alt="Crack movement view: blue arrows for opening, yellow for sliding, width bar along the crack" loading="lazy"><span class="lab"><span>Crack movement · opening and sliding in mm</span><span class="arrow">↗</span></span></a>
+  </div>
+</section>
+
+<!-- 02 NEURAL / LAB -->
+<section class="case" id="neural-lab" aria-labelledby="nl-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>02 — Hackathon project</span><b>Nov 2026</b></div>
+    <h2 id="nl-h">Neural / Lab</h2>
+    <dl class="spec">
+      <div><dt>Context</dt><dd>AI Methods I hackathon · IAAC MaAI</dd></div>
+      <div><dt>Dates</dt><dd>16–20 Nov 2026</dd></div>
+      <div><dt>Team</dt><dd>Team 1 · Jerome, Kazuko, Amelia, Sahil</dd></div>
+      <div><dt>Type</dt><dd>Anomaly detection<br>Weld X-rays<br>In-browser model</dd></div>
+      <div><dt>Links</dt><dd><a href="https://hackathon-team1-weld-anomaly.onrender.com">Live lab ↗</a><br><a href="https://github.com/iaac-maai/2627-t1-aim1-g01-hackathon-neural-lab">Repository ↗</a><br><a href="https://huggingface.co/iaac-maai/hackathon-team1-weld-anomaly-ae">Model ↗</a></dd></div>
+    </dl>
+    <p class="motto">It finds defects because it cannot draw them.</p>
+    <p>A weld inspector has hundreds of X-ray tiles to look through, and only a few hide porosity, a crack or lack of penetration. Our convolutional autoencoder learned only sound welds. It redraws each tile as a sound weld, and where the redraw differs from the X-ray, a heat map lights up. Each tile gets a level, LOW, CHECK or HIGH, and the inspector still decides.</p>
+    <div class="chips"><span>PyTorch autoencoder</span><span>Hugging Face</span><span>FastAPI + Gradio</span><span>Cloudflare D1 + R2</span></div>
+    <div class="btns"><a class="btn" href="https://hackathon-team1-weld-anomaly.onrender.com">Open the live lab →</a></div>
+  </div></aside>
+  <div class="media">
+    <div class="tile wide s6"><video src="media/neural_lab_demo.mp4" poster="media/neural_lab_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="NEURAL / LAB guided demo: a pore is painted on a sound weld and the score jumps from Low to High"></video><span class="hud"><span class="rec"></span>LIVE · MODEL</span><span class="lab"><span>Look inside · the built-in 90-second demo, real model in the browser</span></span></div>
+    <div class="stat s3"><b>0.999</b><span>ROC AUC on 4 unseen test welds</span></div>
+    <div class="stat s3"><b>91%</b><span>of sound tiles LOW and skippable</span></div>
+    <div class="stat s3"><b>32</b><span>numbers in the bottleneck code</span></div>
+    <div class="stat s3"><b>718k</b><span>parameters, about 8 s to train</span></div>
+  </div>
+</section>
+
+<!-- 03 GRIBBLE -->
+<section class="case" id="gribble" aria-labelledby="gb-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>03 — Hackathon project</span><b>Dec 2026</b></div>
+    <h2 id="gb-h">Gribble</h2>
+    <dl class="spec">
+      <div><dt>Context</dt><dd>Computational Design hackathon · IAAC MaAI</dd></div>
+      <div><dt>Date</dt><dd>Final presentation 9 Dec 2026</dd></div>
+      <div><dt>Type</dt><dd>Grasshopper plugin<br>Structural heatmap<br>Collapse simulation</dd></div>
+      <div><dt>Link</dt><dd><a href="https://github.com/iaac-maai/computational_design_Team_Jerome_Soumya">GitHub repository ↗</a></dd></div>
+    </dl>
+    <p class="motto">See where your structure is stressed, and watch it fail.</p>
+    <p>Gribble is a set of Grasshopper components for early-stage structural design in concrete. They colour every element of a building by how hard it is working, then simulate the collapse when you take a column out or make something too thin: slabs punch through, columns crush and buckle, and the building comes down in the Rhino viewport and, live, in Blender.</p>
+    <p>Grasshopper decides what fails and when. Blender's physics decides how it falls. It is a pre-design tool with simplified analysis, and an expert must check the design.</p>
+    <div class="chips"><span>Rhino 8 + Grasshopper</span><span>C# plugin</span><span>Blender · Bullet physics</span><span>Eurocode 2 checks</span></div>
+  </div></aside>
+  <div class="media">
+    <div class="tile wide s6"><video src="media/gb/explainer.mp4" poster="media/gb/explainer_poster.jpg" controls playsinline preload="metadata" aria-label="Gribble explainer: heatmap, demolition, collapse and the Blender link"></video><span class="lab"><span>Explainer · 69 s</span></span></div>
+    <div class="tile wide s3"><video src="media/gb/rhino_design.mp4" poster="media/gb/rhino_design_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sliders drive the building and the heatmap updates"></video><span class="lab"><span>Design with sliders</span></span></div>
+    <div class="tile wide s3"><video src="media/gb/rhino_collapse.mp4" poster="media/gb/rhino_collapse_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The building collapsing in the Rhino viewport as Scrub is dragged"></video><span class="lab"><span>Collapse in Rhino</span></span></div>
+    <div class="tile wide s3"><video src="media/gb/live_sync.mp4" poster="media/gb/live_sync_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rhino and Blender in sync"></video><span class="lab"><span>Rhino and Blender in sync</span></span></div>
+    <a class="tile wide s3" href="media/gb/rhino_heatmap.png" target="_blank" rel="noopener"><img src="media/gb/rhino_heatmap.png" alt="Heatmap of a four-storey building in Rhino: punching around the columns works hardest, the building stands at 91 percent" loading="lazy"><span class="lab"><span>Heatmap · stands at 91 %</span><span class="arrow">↗</span></span></a>
+    <div class="stat s2"><b>0.2 <small>s</small></b><span>to analyse and colour a whole building</span></div>
+    <div class="stat s2"><b>2.2 <small>%</small></b><span>off Navier's solution for a square plate (beam strip: 0.00 %)</span></div>
+    <div class="stat s2"><b>36 <small>of 51</small></b><span>elements fail in 8 rounds when a ground floor core wall is removed</span></div>
+    <div class="tile wide s3"><video src="media/gb/gallery_corner_column.mp4" poster="media/gb/gallery_corner_column_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A ground floor corner column removed"></video><span class="lab"><span>Corner column removed · 31 of 51 fail</span></span></div>
+    <div class="tile wide s3"><video src="media/gb/gallery_core_wall.mp4" poster="media/gb/gallery_core_wall_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A ground floor core wall removed"></video><span class="lab"><span>Core wall removed · 36 of 51 fail</span></span></div>
+    <div class="tile wide s3"><video src="media/gb/gallery_thin_slabs.mp4" poster="media/gb/gallery_thin_slabs_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="18 centimetre slabs punching through at the columns"></video><span class="lab"><span>Slabs too thin, 18 cm · 36 of 52 fail</span></span></div>
+    <div class="tile wide s3"><video src="media/gb/gallery_slender_columns.mp4" poster="media/gb/gallery_slender_columns_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="22 centimetre columns crushed"></video><span class="lab"><span>Columns too slender, 22 cm · 41 of 52 fail</span></span></div>
+    <a class="tile wide s6" href="media/gb/gh_building_definition.png" target="_blank" rel="noopener"><img src="media/gb/gh_building_definition.png" alt="The Grasshopper definition: design sliders feed Gribble Frame, then Gribble Building, with test inputs and the Verdict panel" loading="lazy"><span class="lab"><span>The Grasshopper definition · Gribble Frame → Gribble Building → Verdict</span><span class="arrow">↗</span></span></a>
+  </div>
+</section>
+
+<!-- 04 COURSEWORK -->
+<section class="case" id="coursework" aria-labelledby="cw-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>04 — Coursework</span><b>(4)</b></div>
+    <h2 id="cw-h">AI Methods I</h2>
+    <dl class="spec">
+      <div><dt>Context</dt><dd>IAAC MaAI · term 1</dd></div>
+      <div><dt>Year</dt><dd>2026/27</dd></div>
+      <div><dt>Team</dt><dd>Team 1 · Amelia, Jerome, Kazuko, Sahil</dd></div>
+      <div><dt>Type</dt><dd>Data cleaning &amp; EDA<br>Supervised · Unsupervised<br>Neural networks &amp; vision</dd></div>
+    </dl>
+    <p>Four days, four methods, one city: from cleaning a survey to ranking New York facades for inspection and detecting defects in photos.</p>
+  </div></aside>
+  <div class="media" id="cw-media"></div>
+</section>
+
+<!-- 04 ARCHIVE -->
+<section class="case" id="archive" aria-labelledby="ar-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>05 — Archive</span><b>(10)</b></div>
+    <h2 id="ar-h">Visualisation &amp; concept work</h2>
+    <dl class="spec">
+      <div><dt>Period</dt><dd>Before AI</dd></div>
+      <div><dt>Type</dt><dd>Interiors<br>Learning environments<br>Urban schemes · experimental series</dd></div>
+      <div><dt>Tools</dt><dd>Lumion · ComfyUI · post-production</dd></div>
+      <div><dt>Link</dt><dd><a id="artstation-link" href="#">ArtStation ↗</a></dd></div>
+    </dl>
+    <p>Hover a drawing to see the render. Click to open the project on ArtStation.</p>
+  </div></aside>
+  <div class="media" id="vzwall" style="grid-template-columns:repeat(5,1fr)"></div>
+</section>
+
+<!-- 05 ABOUT -->
+<section class="case" id="about" aria-labelledby="ab-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>06 — About</span><b>Barcelona</b></div>
+    <h2 id="ab-h">About</h2>
+    <dl class="spec">
+      <div><dt>Now</dt><dd>MAAI · IAAC Barcelona<br>Master's in AI for Architecture &amp; Business Innovation, 2026–27</dd></div>
+      <div><dt>Previously</dt><dd>Senior Architect · Plan Libre International, Lebanon · 4 years</dd></div>
+      <div><dt>Built work</dt><dd>Data centers · French schools</dd></div>
+      <div><dt>Also</dt><dd>Freelance computational &amp; product design</dd></div>
+    </dl>
+  </div></aside>
+  <div class="media">
+    <p class="bio s6">Four years as Senior Architect on complex, technically demanding buildings such as data centers and French schools, with parametric workflows in Rhino and Grasshopper alongside. Now I'm turning that into <em>applied AI</em>: computer vision for structural risk, data tools for how people use space, and agents that plug straight into design software.</p>
+    <div class="rows s2"><h4><span>Computational design</span><span>4</span></h4><ul><li><span><i class="o"></i><span class="t">Rhino 8 / Grasshopper</span></span></li><li><span><i class="o"></i><span class="t">GHPython &amp; C# scripting</span></span></li><li><span><i class="o"></i><span class="t">Pachyderm acoustic simulation</span></span></li><li><span><i class="o"></i><span class="t">Arduino / Firefly sensing</span></span></li></ul></div>
+    <div class="rows s2"><h4><span>AI &amp; data</span><span>4</span></h4><ul><li><span><i class="o"></i><span class="t">Python, Jupyter, scikit-learn</span></span></li><li><span><i class="o"></i><span class="t">Computer vision &amp; multimodal models</span></span></li><li><span><i class="o"></i><span class="t">AI agents &amp; MCP integrations</span></span></li><li><span><i class="o"></i><span class="t">Streamlit apps</span></span></li></ul></div>
+    <div class="rows s2"><h4><span>Visualisation</span><span>3</span></h4><ul><li><span><i class="o"></i><span class="t">ComfyUI · ControlNet, Flux</span></span></li><li><span><i class="o"></i><span class="t">Lumion</span></span></li><li><span><i class="o"></i><span class="t">Architectural post-production</span></span></li></ul></div>
+    <div class="rows s6"><h4><span>More projects</span><span id="more-count"></span></h4><ul id="more"></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="px" id="contact">
+  <span class="mono">Contact</span>
+  <a class="big" id="big-mail" href="#">Let's talk<span style="color:var(--accent)">.</span></a>
+  <div class="foot">
+    <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="email" style="font-weight:600"></span><button class="copy" id="copy" type="button">Copy email</button></span>
+    <div class="links" id="foot-links"></div>
+  </div>
+  <p class="mono" id="synced" style="margin-top:18px"></p>
+</footer>
+
+<script id="portfolio-data" type="application/json">
+{
+  "synced": "2026-12-14",
+  "github": "https://github.com/jeromgeid-ui",
+  "email": "jerom.g.eid@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/jerome-eid-83220b128",
+  "artstation": "https://jeromeeid.artstation.com",
+  "featured": "operable_futures_research_studio_2026_Team_Jerome_Luis",
+  "featured_url": "https://github.com/iaac-maai/operable_futures_research_studio_2026_Team_Jerome_Luis",
+  "hidden": ["second-look-pitch","operable_futures_research_studio_2026_Team_Jerome_Luis","1-day-assignment","group1_day2_assignment","ai-methods-1-2026"],
+  "coursework": [
+    {"title": "Data cleaning & EDA", "label": "Day 1 · data cleaning & analysis", "image": "media/cw_eda.jpg", "alt": "AI usage hours versus productivity score", "url": "https://github.com/iaac-maai/2627-t1-aim1-g01-data-cleaning-eda", "description": "AI usage among students and professionals: cleaning the data, then exploring productivity, time saved, satisfaction and cost by group and tool."},
+    {"title": "Unsafe facade prediction", "label": "Day 2 · supervised learning", "image": "media/cw_sup.jpg", "alt": "Which NYC buildings to inspect first", "url": "https://github.com/iaac-maai/2627-t1-aim1-g01-supervised-learning", "description": "Ranks New York buildings by the risk of an UNSAFE facade inspection (FISP, Local Law 11), so inspectors can decide which facades to check first."},
+    {"title": "Facade typologies", "label": "Day 3 · unsupervised learning", "image": "media/cw_unsup.jpg", "alt": "Facade typologies on the map of New York", "url": "https://github.com/iaac-maai/2627-t1-aim1-g01-unsupervised-learning", "description": "Clusters FISP buildings by facade materials and inspection history into typologies, mapped across New York."},
+    {"title": "Building defect detector", "label": "Day 4 · neural networks & computer vision", "image": "media/cw_nn.jpg", "alt": "Test images with true boxes and the model's predictions", "url": "https://github.com/iaac-maai/2627-t1-aim1-g01-neural-networks", "description": "A fine-tuned YOLO26 detector with SAM masks that finds cracks, mold, peeling paint and water damage in inspection photos and videos."}
+  ],
+  "team_repos": [
+    {"url": "https://github.com/iaac-maai/2627-t1-aim1-g01-hackathon-neural-lab", "title": "NEURAL / LAB", "label": "IAAC MaAI hackathon · team 1", "description": "An autoencoder trained only on sound welds finds defects in weld X-rays. Draw a defect and watch the network react, live in your browser.", "language": "Python", "topics": ["autoencoder","anomaly-detection","x-ray"]}
+  ],
+  "repos": [
+    {"name": "ai-methods-1-2026", "title": "AI Methods I", "description": "IAAC MAAI term-1 AI Methods coursework hub, linking student repositories as submodules.", "language": "Jupyter Notebook", "topics": [], "fork": true},
+    {"name": "group1_day2_assignment", "title": "Supervised learning", "description": "Group supervised-learning assignment (Amelia, Jerome, Kazuko, Sahil).", "language": "Jupyter Notebook", "topics": [], "fork": true},
+    {"name": "1-day-assignment", "title": "Data cleaning & EDA", "description": "Data cleaning and exploratory data analysis exercise.", "language": "Jupyter Notebook", "topics": [], "fork": true}
+  ]
+}
+</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('portfolio-data').textContent);
+  var esc = function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var css = function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();};
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rng(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}return function(){h+=0x6D2B79F5;var t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+
+  /* links + contact */
+  var L=[['GitHub',D.github],['LinkedIn',D.linkedin],['ArtStation',D.artstation]].filter(function(l){return l[1];});
+  document.getElementById('hero-links').innerHTML=L.map(function(l){return '<a href="'+esc(l[1])+'">'+l[0]+' ↗</a>';}).join('<br>');
+  document.getElementById('foot-links').innerHTML=L.map(function(l){return '<a href="'+esc(l[1])+'">'+l[0]+' ↗</a>';}).join('');
+  document.getElementById('featured-link').href = D.featured_url || (D.github+'/'+D.featured);
+  document.getElementById('artstation-link').href = D.artstation || '#';
+  document.getElementById('big-mail').href = 'mailto:'+D.email;
+  document.getElementById('email').textContent = D.email;
+  document.getElementById('synced').textContent = 'Synced from GitHub · ' + D.synced + ' · © Jerome Eid';
+  document.getElementById('copy').addEventListener('click',function(){
+    var b=this;
+    try{navigator.clipboard.writeText(D.email).then(function(){b.textContent='Copied';},function(){sel();});}catch(e){sel();}
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+  });
+
+  /* coursework tiles from data */
+  document.getElementById('cw-media').innerHTML=(D.coursework||[]).map(function(c,i){
+    return '<a class="tile gray paper s3" href="'+esc(c.url)+'"><img src="'+esc(c.image)+'" alt="'+esc(c.alt)+'" loading="lazy"><span class="lab"><span>'+esc(c.label)+'</span><span class="arrow">↗</span></span></a>';
+  }).join('')+(D.coursework||[]).map(function(c){
+    return '<a class="stat s3" href="'+esc(c.url)+'"><b style="font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em">'+esc(c.title)+'</b><span>'+esc(c.description)+'</span></a>';
+  }).join('');
+
+  /* archive: line drawing, render on hover, links into each ArtStation project */
+  var works=[['Urban Academic Ecosystem','O3GoRg'],['The Learning Courtyard','G1eaaa'],['The Social Hub','NryxY5'],['The Vaulted Canopy','zzPO1q'],['Monolithic Hearth','vzD2KA'],['Residence HM','rRkDgE'],['Apartment C.H','oAAJ3L'],['Mega-platform','rRmg9J'],['Emergence','dOXZNJ'],['Résonance','EVnYbe']];
+  document.getElementById('vzwall').innerHTML=works.map(function(wk,i){var n=wk[0],h=wk[1];
+    var R=rng(n),g='',W=90,H=120,acc=i%3===0?'#ff4d00':'#bdbdbd',m=i%5;
+    if(m===0){for(var k=0;k<9;k++){var y=20+k*10;g+='<path d="M8 '+y+' Q45 '+(y-14-R()*10)+' 82 '+y+'" fill="none" stroke="'+acc+'" stroke-width=".8"/>';}}
+    else if(m===1){for(var a=0;a<6;a++)for(var b=0;b<8;b++)if(R()>.3)g+='<rect x="'+(8+a*13)+'" y="'+(10+b*12)+'" width="'+(6+R()*6).toFixed(1)+'" height="'+(5+R()*5).toFixed(1)+'" fill="none" stroke="'+acc+'" stroke-width=".7" stroke-opacity="'+(.3+R()*.7).toFixed(2)+'"/>';}
+    else if(m===2){for(var k=1;k<8;k++)g+='<circle cx="45" cy="55" r="'+(k*6+R()*3).toFixed(1)+'" fill="none" stroke="'+acc+'" stroke-width=".8" stroke-opacity="'+(1-k/9).toFixed(2)+'"/>';}
+    else if(m===3){for(var k=0;k<7;k++){var x=10+k*12;g+='<path d="M'+x+' 100 L'+x+' 50 Q'+(x+6)+' '+(30-R()*12)+' '+(x+12)+' 50 L'+(x+12)+' 100" fill="none" stroke="'+acc+'" stroke-width=".8"/>';}}
+    else {var px=45,py=10;for(var k=0;k<40;k++){var nx=px+(R()-.5)*22,ny=py+R()*6;g+='<line x1="'+px.toFixed(1)+'" y1="'+py.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="'+acc+'" stroke-width=".8"/>';px=Math.max(8,Math.min(82,nx));py=ny>100?10:ny;}}
+    return '<a class="tile arch" href="https://www.artstation.com/artwork/'+h+'" target="_blank" rel="noopener" aria-label="'+esc(n)+' on ArtStation"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+g+'</svg><img src="media/vz/'+h+'.webp" alt="'+esc(n)+', render" loading="lazy"><span class="lab"><span>'+esc(n)+'</span><span class="arrow">↗</span></span></a>';
+  }).join('');
+
+  /* more projects: UrbanPulse plus any public repo not shown above (kept in sync weekly) */
+  var hidden=D.hidden||[];
+  var more=[{t:'UrbanPulse',m:'Streamlit app · space use'}].concat(D.repos.filter(function(r){return hidden.indexOf(r.name)<0;}).map(function(r){return {t:r.title||r.name,m:(r.language||'Repo'),u:r.url||(D.github+'/'+r.name)};}));
+  more.push({t:'All repositories on GitHub',m:'github',u:D.github});
+  document.getElementById('more').innerHTML=more.map(function(x){var inner='<i class="o"></i><span class="t">'+esc(x.t)+'</span><span class="m">'+esc(x.m)+'</span>'+(x.u?'<span>→</span>':'');return '<li>'+(x.u?'<a href="'+esc(x.u)+'">'+inner+'</a>':'<span>'+inner+'</span>')+'</li>';}).join('');
+  document.getElementById('more-count').textContent=more.length;
+
+  /* nav: highlight the section in view */
+  var navA=[].slice.call(document.querySelectorAll('.nav-links a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navA.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    navA.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s);});
+  }
+
+
+  /* ---------- computer-vision layer ---------- */
+  var det=document.getElementById('det'),db=det.querySelector('b'),cur=null;
+  var fine=false;
+  function lbl(el){var l=el.getAttribute('data-det');if(l)return l;var s=el.querySelector('.lab span,.t,b');return (s?s.textContent:'object').trim().split('·')[0].trim().slice(0,28);}
+  function place(){if(!cur)return;var r=cur.getBoundingClientRect();det.style.transform='translate('+r.left+'px,'+r.top+'px)';det.style.width=r.width+'px';det.style.height=r.height+'px';db.textContent=lbl(cur)+' · '+Math.round(r.width)+'×'+Math.round(r.height)+' px';}
+  if(fine){
+    document.addEventListener('pointerover',function(e){var el=e.target.closest('.tile,.stat,.rows li,.btn,.spec>div,.brand');if(el!==cur){cur=el;if(el){place();det.classList.add('on');}else det.classList.remove('on');}});
+    addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+    var xv=document.getElementById('xv'),xh=document.getElementById('xhh'),xy=document.getElementById('xy');
+    document.addEventListener('pointermove',function(e){document.body.classList.add('cv');xv.style.transform='translateX('+e.clientX+'px)';xh.style.transform='translateY('+e.clientY+'px)';xy.style.transform='translate('+(e.clientX+10)+'px,'+(e.clientY+8)+'px)';xy.textContent='x '+Math.round(e.clientX)+'  y '+Math.round(e.clientY+scrollY);});
+    document.addEventListener('pointerleave',function(){document.body.classList.remove('cv');});
+  }
+  /* reveal + count-up */
+  var rvs=[].slice.call(document.querySelectorAll('.media>*,.strip>*'));
+  rvs.forEach(function(el){el.classList.add('rv');});
+  function count(el){var b=el.querySelector('b');if(!b||b.dataset.done)return;var m=b.firstChild&&b.firstChild.nodeType===3?b.firstChild.nodeValue.match(/^([\d.,]+)/):null;if(!m)return;b.dataset.done=1;var txt=b.firstChild.nodeValue,raw=m[1],dec=(raw.split('.')[1]||'').length,num=parseFloat(raw.replace(/,/g,'')),t0=performance.now();
+    (function f(t){var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3),v=(num*e).toFixed(dec);b.firstChild.nodeValue=txt.replace(raw,dec?v:Number(v).toLocaleString('en-US'));if(k<1)requestAnimationFrame(f);})(t0);}
+  if('IntersectionObserver' in window&&!still){var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('stat'))count(e.target);ro.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});rvs.forEach(function(el,i){el.style.transitionDelay=(i%6)*60+'ms';ro.observe(el);});}
+  else rvs.forEach(function(el){el.classList.add('in');});
+
+  /* hero tile: Grasshopper-style attractor field, white on black */
+  (function(){
+    var c=document.getElementById('field');if(!c)return;var S,ax=0,ay=0,tx=null,ty=null,raf;
+    function size(){var dpr=Math.min(window.devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);S={x:x,w:w,h:h};}
+    size();addEventListener('resize',function(){size();draw(performance.now());});
+    c.parentNode.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;});
+    c.parentNode.addEventListener('pointerleave',function(){tx=null;});
+    function draw(t){
+      var x=S.x,w=S.w,h=S.h,step=18,acc='#ff4d00';
+      var px=tx!=null?tx:w*(.55+.3*Math.sin(t/3800)),py=ty!=null?ty:h*(.5+.3*Math.cos(t/4700));
+      ax+=(px-ax)*.08;ay+=(py-ay)*.08;
+      x.clearRect(0,0,w,h);x.lineCap='round';var maxD=Math.hypot(w,h)*.6;
+      for(var gx=step/2;gx<w;gx+=step)for(var gy=step/2;gy<h;gy+=step){
+        var dx=ax-gx,dy=ay-gy,d=Math.hypot(dx,dy),f=Math.max(0,1-d/maxD),ang=Math.atan2(dy,dx)+Math.PI/2,Ln=2+f*f*step*.95;
+        x.strokeStyle=f>.75?acc:'#f2f2f2';x.globalAlpha=.1+f*.8;x.lineWidth=.8+f*1.2;
+        x.beginPath();x.moveTo(gx-Math.cos(ang)*Ln/2,gy-Math.sin(ang)*Ln/2);x.lineTo(gx+Math.cos(ang)*Ln/2,gy+Math.sin(ang)*Ln/2);x.stroke();
+      }
+      x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(ax,ay,4,0,7);x.fill();
+    }
+    ax=S.w*.55;ay=S.h*.5;draw(0);
+    function loop(t){draw(t);raf=requestAnimationFrame(loop);}
+    if(!still)raf=requestAnimationFrame(loop);
+  })();
+})();
+</script>
+
+<script>
+/* one project at a time: home shows the intro; a nav link shows only that section */
+(function(){
+  var cases=[].slice.call(document.querySelectorAll('main > .case')),hero=document.getElementById('top'),navA=[].slice.call(document.querySelectorAll('.nav-links a')),first=true;
+  function show(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    if(id==='contact')return;
+    var hit=null;cases.forEach(function(c){if(c.id===id)hit=c;});
+    cases.forEach(function(c){c.hidden=(c!==hit);});
+    hero.hidden=!!hit;
+    navA.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id);});
+    [].forEach.call((hit||hero).querySelectorAll('video[autoplay]'),function(v){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}});
+    if(!first||hit)scrollTo(0,0);first=false;
+  }
+  addEventListener('hashchange',show);show();
+})();
+</script>
+</body></html>

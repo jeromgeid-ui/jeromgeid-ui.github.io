@@ -106,8 +106,8 @@ a.gray:hover>img{filter:none}
 
 .tall{grid-row:span 2;aspect-ratio:auto}
 /* WELCOME */
-.welcome{min-height:calc(100vh - var(--nav));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-block:44px;text-align:center}
-.welcome h1{font:800 clamp(34px,10vw,150px)/.95 var(--f-display);letter-spacing:-.06em;white-space:nowrap}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding-block:64px 56px;text-align:center}
+.welcome h1{font:800 clamp(38px,7.4vw,112px)/.95 var(--f-display);letter-spacing:-.055em;white-space:normal;text-wrap:balance}
 .cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .cats button{font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:8px 13px;cursor:pointer;transition:color .15s,border-color .15s}
 .cats button:hover{color:var(--ink);border-color:var(--ink)}
@@ -213,10 +213,9 @@ body.cv .xh,body.cv .xy{opacity:1}
 
 <header class="hero" id="top">
   <div class="welcome px">
-    <span class="mono">Portfolio · 2026</span>
-    <h1>JEROME EID<span>.</span></h1>
-    <p class="lede">Architect who builds the tools buildings are missing: AI that reads cracks, code that shows where a structure fails, software that lets you hear a room before it is built.</p>
-    
+    <span class="mono">Architect · BIM · Computational design · Applied AI</span>
+    <h1>I build the tools<br>buildings are missing<span>.</span></h1>
+    <p class="lede">AI that reads cracks. Code that shows where a structure fails. Software that lets you hear a room before it is built.</p>
     <div class="cats" role="group" aria-label="Project categories"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="ai">Applied AI</button><button type="button" data-f="comp">Computational design</button><button type="button" data-f="arch">Architecture &amp; rendering</button></div>
     <div class="cards">
       <a class="card" data-cat="ai" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Applied AI</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>

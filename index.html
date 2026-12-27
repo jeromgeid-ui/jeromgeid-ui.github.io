@@ -202,6 +202,7 @@ body.cv .xh,body.cv .xy{opacity:1}
     <a href="#second-look">Second Look</a>
     <a href="#neural-lab">Neural Lab</a>
     <a href="#gribble">Gribble</a>
+    <a href="#soundcheck">SoundCheck</a>
     <a href="#tanzania" data-ids="tanzania nahr-ibrahim benin house-woods diploma">Architecture</a>
     <a href="#coursework">Coursework<sup>(4)</sup></a>
     <a href="#archive">Archive<sup>(10)</sup></a>
@@ -214,13 +215,14 @@ body.cv .xh,body.cv .xy{opacity:1}
   <div class="welcome px">
     <span class="mono">Portfolio · 2026</span>
     <h1>JEROME EID<span>.</span></h1>
-    <p class="lede">Architect specialising in BIM and complex project delivery, exploring how AI is reshaping architecture and the built environment.</p>
+    <p class="lede">Architect who builds the tools buildings are missing: AI that reads cracks, code that shows where a structure fails, software that lets you hear a room before it is built.</p>
     
     <div class="cats" role="group" aria-label="Project categories"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="ai">Applied AI</button><button type="button" data-f="comp">Computational design</button><button type="button" data-f="arch">Architecture &amp; rendering</button></div>
     <div class="cards">
       <a class="card" data-cat="ai" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Applied AI</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>
       <a class="card" data-cat="ai" href="#neural-lab"><img src="media/neural_lab_poster.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Neural Lab</b><small>Weld X-ray defect detection</small></span></a>
       <a class="card" data-cat="comp" href="#gribble"><img src="media/gb/cover.jpg" alt="Gribble logo and name"><span class="cap"><i>Computational design</i><b>Gribble</b><small>Structural heatmap and collapse</small></span></a>
+      <a class="card" data-cat="comp" href="#soundcheck"><img src="media/sc/cover.jpg" alt="SoundCheck logo and name"><span class="cap"><i>Computational design</i><b>SoundCheck</b><small>Hear a room before it is built</small></span></a>
       <a class="card" data-cat="ai" href="#coursework"><img src="media/cw_unsup.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Coursework</b><small>AI Methods I, four methods, one city</small></span></a>
       <a class="card" data-cat="arch" href="#archive"><img src="media/vz/G1eaaa.webp" alt=""><span class="cap"><i>Architecture &amp; rendering</i><b>Archive</b><small>Visualisation and concept work</small></span></a>
       <a class="card" data-cat="arch" href="#tanzania"><img src="media/ar/th_tz.jpg" alt=""><span class="cap"><i>Architecture</i><b>National Control Center</b><small>Tanzania · site analysis to renderings</small></span></a>
@@ -346,6 +348,41 @@ body.cv .xh,body.cv .xy{opacity:1}
     <div class="tile wide s3"><video src="media/gb/gallery_thin_slabs.mp4" poster="media/gb/gallery_thin_slabs_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="18 centimetre slabs punching through at the columns"></video><span class="lab"><span>Slabs too thin, 18 cm · 36 of 52 fail</span></span></div>
     <div class="tile wide s3"><video src="media/gb/gallery_slender_columns.mp4" poster="media/gb/gallery_slender_columns_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="22 centimetre columns crushed"></video><span class="lab"><span>Columns too slender, 22 cm · 41 of 52 fail</span></span></div>
     <a class="tile wide s6" href="media/gb/gh_building_definition.png" target="_blank" rel="noopener"><img src="media/gb/gh_building_definition.png" alt="The Grasshopper definition: design sliders feed Gribble Frame, then Gribble Building, with test inputs and the Verdict panel" loading="lazy"><span class="lab"><span>The Grasshopper definition · Gribble Frame → Gribble Building → Verdict</span><span class="arrow">↗</span></span></a>
+  </div>
+</section>
+
+<!-- 03b SOUNDCHECK -->
+<section class="case" id="soundcheck" aria-labelledby="sc-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>Computational design · Acoustics · Ongoing</span><b>2026</b></div>
+    <h2 id="sc-h">SoundCheck</h2>
+    <dl class="spec">
+      <div><dt>Status</dt><dd>Ongoing project · working concept product</dd></div>
+      <div><dt>Team</dt><dd>Jerome Eid, founder<br>Jad Atoui, co-founder</dd></div>
+      <div><dt>Type</dt><dd>Web app, runs in the browser<br>Room acoustics simulation<br>Rhino .3dm import</dd></div>
+      <div><dt>Link</dt><dd><a href="https://claude.ai/artifact/N47pgPZg4AxxWzVsoJkxAt">Open the live app ↗</a></dd></div>
+    </dl>
+    <p class="motto">Hear a room before it is built.</p>
+    <p>SoundCheck is an acoustic simulator for architects and musicians. Pick one of 17 sample rooms or open your own Rhino model, set the wall materials, place instruments and loudspeakers in 3D, and see the sound as a colour map on the walls. Sit in any seat and listen in stereo.</p>
+    <p>It answers the questions a room has to answer early: how long does the sound ring, is the speech clear, where is it loud and where is it weak, and does this hall suit an orchestra, a choir or a lecture. Everything is calculated in your browser with no server.</p>
+    <p>The engine follows exact reflections up to the 4th bounce, then traces 72,000 rays per source on up to 6 parallel workers, and reports the ISO 3382-1 measures: T30, EDT, C80, C50, D50 and G. Materials come from published absorption tables in 7 octave bands, and the app labels the few values that are estimates.</p>
+    <p>This is a concept product and it is changing every week. It has been checked against one measured classroom and a set of known-answer tests, and it needs more measured rooms and calibration before anyone should rely on it for a final design.</p>
+    <div class="chips"><span>TypeScript</span><span>React</span><span>Three.js</span><span>rhino3dm (WebAssembly)</span><span>Web Workers</span><span>Web Audio</span><span>ISO 3382-1</span></div>
+  </div></aside>
+  <div class="media">
+    <div class="tile wide s6"><video src="media/sc/walkthrough.mp4" poster="media/sc/walkthrough_poster.jpg" controls playsinline preload="metadata" aria-label="SoundCheck walkthrough: an opera in a jazz club makes the listener frown, new wall materials and moved instruments turn the face green; then an indoor and an outdoor amphitheatre"></video><span class="lab"><span>Live walkthrough · frown to smile in a jazz club, then indoor and outdoor amphitheatres</span></span></div>
+    <a class="tile wide s3" href="media/sc/scene_jazz.jpg" target="_blank" rel="noopener"><img src="media/sc/scene_jazz.jpg" alt="A jazz club with a singer, violin, double bass and piano, the walls coloured by loudness" loading="lazy"><span class="lab"><span>Jazz club · musicians placed in 3D</span><span class="arrow">↗</span></span></a>
+    <a class="tile wide s3" href="media/sc/theatre_3d.jpg" target="_blank" rel="noopener"><img src="media/sc/theatre_3d.jpg" alt="A theatre in 3D with the sound rays shown as points of light" loading="lazy"><span class="lab"><span>Theatre · rays travelling to the listener</span><span class="arrow">↗</span></span></a>
+    <div class="stat s2"><b>17</b><span>sample rooms, from a classroom to an open-air amphitheatre</span></div>
+    <div class="stat s2"><b>46</b><span>materials in 7 octave bands, from published tables</span></div>
+    <div class="stat s2"><b>72,000</b><span>rays traced per source, plus exact reflections to the 4th bounce</span></div>
+    <a class="tile wide s3" href="media/sc/map_concert.jpg" target="_blank" rel="noopener"><img src="media/sc/map_concert.jpg" alt="Concert hall sound map: loud near the stage, fading towards the back" loading="lazy"><span class="lab"><span>Concert hall · sound map</span><span class="arrow">↗</span></span></a>
+    <a class="tile wide s3" href="media/sc/map_church.jpg" target="_blank" rel="noopener"><img src="media/sc/map_church.jpg" alt="Church sound map with a long reverberation" loading="lazy"><span class="lab"><span>Church · long reverberation</span><span class="arrow">↗</span></span></a>
+    <a class="tile wide s3" href="media/sc/map_jazz.jpg" target="_blank" rel="noopener"><img src="media/sc/map_jazz.jpg" alt="Jazz club sound map around a band and two loudspeakers" loading="lazy"><span class="lab"><span>Jazz club · band and loudspeakers</span><span class="arrow">↗</span></span></a>
+    <a class="tile wide s3" href="media/sc/rhino_classroom.jpg" target="_blank" rel="noopener"><img src="media/sc/rhino_classroom.jpg" alt="A classroom modelled in Rhino and opened in SoundCheck" loading="lazy"><span class="lab"><span>A Rhino model opened in SoundCheck</span><span class="arrow">↗</span></span></a>
+    <div class="stat s2"><b>0–20 <small>%</small></b><span>T30 error by frequency on a measured 13 × 13 × 6.75 m classroom (Pachyderm 2.7.1: 5–25 %). One room so far.</span></div>
+    <div class="stat s2"><b>372</b><span>automated tests, including mirror-box echo 1.117 s against 1.113 s</span></div>
+    <div class="stat s2"><b>0</b><span>servers. All calculation runs in the browser</span></div>
   </div>
 </section>
 

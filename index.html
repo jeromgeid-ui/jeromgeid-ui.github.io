@@ -68,6 +68,23 @@ nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:
 .side h2{font:800 clamp(38px,4.4vw,58px)/.9 var(--f-display);letter-spacing:-.055em}
 .side p{font-size:16.5px;line-height:1.36}
 .motto{color:var(--accent);font-weight:700!important}
+#soundcheck .side-in{max-height:calc(100vh - var(--nav));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+@media (max-width:900px){#soundcheck .side-in{max-height:none;overflow:visible}}
+.brief{display:flex;flex-direction:column;gap:5px}
+.brief .mono{color:var(--accent)}
+.brief p{font-size:15px!important;line-height:1.38!important;color:#d6d6d6}
+.sysa{background:var(--tile);border:1px solid var(--line);padding:16px 16px 18px;min-width:0}
+.sysa-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sysa-g{display:grid;grid-template-columns:1fr 14px 1fr 14px 1.3fr 14px 1fr;gap:8px;margin-top:14px;align-items:stretch}
+.sysa-col{border:1px solid var(--line2);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sysa-col.hot{border-color:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,77,0,.25)}
+.sysa-col h4{margin:0;font:500 10.5px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.sysa-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sysa-col li{background:#121212;border:1px solid var(--line);padding:7px 9px;font:600 13.5px/1.25 var(--f-display);overflow-wrap:anywhere}
+.sysa-col li small{display:block;margin-top:3px;font:400 10.5px/1.3 var(--f-mono);color:var(--muted);text-transform:none}
+.sysa-ar{display:flex;align-items:center;justify-content:center;color:var(--dim);font:500 16px var(--f-mono)}
+@media (max-width:1100px){.sysa-g{grid-template-columns:1fr 1fr}.sysa-ar{display:none}}
+@media (max-width:520px){.sysa-g{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font:500 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--line2);padding:4px 8px;color:var(--muted)}
 .chips .c1{border-color:var(--low);color:var(--low)}.chips .c2{border-color:var(--med);color:var(--med)}.chips .c3{border-color:var(--high);color:var(--high)}
@@ -208,7 +225,7 @@ body.cv .xh,body.cv .xy{opacity:1}
     <a href="#cat-arch">Architecture</a>
     <a href="#about">About</a>
   </div>
-  <span><span class="dots" aria-hidden="true">·····</span><a class="nav-cta" id="nav-mail" href="#about">Contact Me</a></span>
+  <span aria-hidden="true"></span>
 </nav>
 
 <header class="hero" id="top">
@@ -366,14 +383,42 @@ body.cv .xh,body.cv .xy{opacity:1}
       <div><dt>Link</dt><dd><a href="https://claude.ai/artifact/N47pgPZg4AxxWzVsoJkxAt">Open the live app ↗</a></dd></div>
     </dl>
     <p class="motto">Hear a room before it is built.</p>
-    <p>SoundCheck is an acoustic simulator for architects and musicians. Pick one of 17 sample rooms or open your own Rhino model, set the wall materials, place instruments and loudspeakers in 3D, and see the sound as a colour map on the walls. Sit in any seat and listen in stereo.</p>
-    <p>It answers the questions a room has to answer early: how long does the sound ring, is the speech clear, where is it loud and where is it weak, and does this hall suit an orchestra, a choir or a lecture. Everything is calculated in your browser with no server.</p>
-    <p>The engine follows exact reflections up to the 4th bounce, then traces 72,000 rays per source on up to 6 parallel workers, and reports the ISO 3382-1 measures: T30, EDT, C80, C50, D50 and G. Materials come from published absorption tables in 7 octave bands, and the app labels the few values that are estimates.</p>
-    <p>This is a concept product and it is changing every week. It has been checked against one measured classroom and a set of known-answer tests, and it needs more measured rooms and calibration before anyone should rely on it for a final design.</p>
+    <div class="brief"><span class="mono">Problem</span><p>Acoustics is often checked late, once the shape and materials of a room are fixed. By then, fixing a bad room is slow and expensive.</p></div>
+    <div class="brief"><span class="mono">Solution</span><p>A browser app that simulates the room during design: open a Rhino model, set materials, place instruments and speakers, then see and hear the sound from any seat.</p></div>
+    <div class="brief"><span class="mono">Goal</span><p>Early, visual feedback on sound for architects and musicians, so a space is judged by ear before it is built.</p></div>
+    <div class="brief"><span class="mono">Status</span><p>Working concept, changing every week. Validated on one measured classroom and 372 tests; it needs more measured rooms before use on a final design.</p></div>
     <div class="chips"><span>TypeScript</span><span>React</span><span>Three.js</span><span>rhino3dm (WebAssembly)</span><span>Web Workers</span><span>Web Audio</span><span>ISO 3382-1</span></div>
   </div></aside>
   <div class="media">
-    <div class="tile wide s6"><video src="media/sc/walkthrough.mp4" poster="media/sc/walkthrough_poster.jpg" controls playsinline preload="metadata" aria-label="SoundCheck walkthrough: an opera in a jazz club makes the listener frown, new wall materials and moved instruments turn the face green; then an indoor and an outdoor amphitheatre"></video><span class="lab"><span>Live walkthrough · frown to smile in a jazz club, then indoor and outdoor amphitheatres</span></span></div>
+    <div class="tile wide s6"><video src="media/sc/walkthrough.mp4" poster="media/sc/walkthrough_poster.jpg" controls playsinline preload="metadata" aria-label="SoundCheck walkthrough in an outdoor amphitheatre: wireframe, materials, sound map, moving an instrument, seat view, plan and sections, the live listener visualizer, then the building and sound panels"></video><span class="lab"><span>Guided walkthrough · outdoor amphitheatre, from wireframe to what the listener hears</span></span></div>
+    <div class="sysa s6" aria-label="SoundCheck system architecture">
+      <div class="sysa-h"><span class="mono">System architecture</span><span class="mono">Client side only · no server</span></div>
+      <div class="sysa-g">
+        <div class="sysa-col"><h4>01 · Inputs</h4><ul>
+          <li>Rhino .3dm model<small>rhino3dm · WebAssembly</small></li>
+          <li>17 sample rooms</li>
+          <li>46 materials<small>absorption in 7 octave bands</small></li>
+          <li>23 sources · 11 loudspeakers</li></ul></div>
+        <div class="sysa-ar" aria-hidden="true">→</div>
+        <div class="sysa-col"><h4>02 · Interface</h4><ul>
+          <li>React app<small>main thread</small></li>
+          <li>Three.js views<small>3D · plan · sections · seat</small></li>
+          <li>Building + sound panels<small>materials, stage, speakers</small></li></ul></div>
+        <div class="sysa-ar" aria-hidden="true">→</div>
+        <div class="sysa-col hot"><h4>03 · Engine · Web Workers</h4><ul>
+          <li>Acoustic ray tracer<small>exact reflections to 4th bounce + 72,000 rays per source</small></li>
+          <li>Sound map<small>loudness on every surface</small></li>
+          <li>ISO 3382-1 measures<small>T30 · EDT · C80 · C50 · D50 · G</small></li>
+          <li>Best places<small>suggests instrument and speaker positions</small></li>
+          <li>Impulse response import<small>.wav from ODEON, Treble, Pachyderm</small></li></ul></div>
+        <div class="sysa-ar" aria-hidden="true">→</div>
+        <div class="sysa-col"><h4>04 · Outputs</h4><ul>
+          <li>Colour sound map</li>
+          <li>Room measures + verdict<small>for the chosen use</small></li>
+          <li>Stereo listening<small>Web Audio convolution</small></li>
+          <li>Live ear visualizer<small>reflections · spectrum · direction</small></li></ul></div>
+      </div>
+    </div>
     <a class="tile wide s3" href="media/sc/scene_jazz.jpg" target="_blank" rel="noopener"><img src="media/sc/scene_jazz.jpg" alt="A jazz club with a singer, violin, double bass and piano, the walls coloured by loudness" loading="lazy"><span class="lab"><span>Jazz club · musicians placed in 3D</span><span class="arrow">↗</span></span></a>
     <a class="tile wide s3" href="media/sc/theatre_3d.jpg" target="_blank" rel="noopener"><img src="media/sc/theatre_3d.jpg" alt="A theatre in 3D with the sound rays shown as points of light" loading="lazy"><span class="lab"><span>Theatre · rays travelling to the listener</span><span class="arrow">↗</span></span></a>
     <div class="stat s2"><b>17</b><span>sample rooms, from a classroom to an open-air amphitheatre</span></div>

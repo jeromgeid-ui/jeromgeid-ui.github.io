@@ -106,8 +106,14 @@ a.gray:hover>img{filter:none}
 
 .tall{grid-row:span 2;aspect-ratio:auto}
 /* WELCOME */
-.welcome{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding-block:64px 56px;text-align:center}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding-block:48px 56px;text-align:center}
 .welcome h1{font:800 clamp(38px,7.4vw,112px)/.95 var(--f-display);letter-spacing:-.055em;white-space:normal;text-wrap:balance}
+.intro{width:min(1080px,100%);display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:end;text-align:left;padding-bottom:18px}
+.intro h1{font:800 clamp(30px,4.3vw,60px)/1 var(--f-display);letter-spacing:-.05em;white-space:normal}
+.intro-txt{display:flex;flex-direction:column;gap:12px;font-size:clamp(14.5px,1.25vw,17px);line-height:1.45;color:var(--muted)}
+.intro-txt p{margin:0}
+.intro-txt .open{color:var(--ink);font-weight:600}
+@media (max-width:760px){.intro{grid-template-columns:1fr;gap:20px}}
 .cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .cats button{font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:8px 13px;cursor:pointer;transition:color .15s,border-color .15s}
 .cats button:hover{color:var(--ink);border-color:var(--ink)}
@@ -213,9 +219,14 @@ body.cv .xh,body.cv .xy{opacity:1}
 
 <header class="hero" id="top">
   <div class="welcome px">
-    <span class="mono">Architect · BIM · Computational design · Applied AI</span>
-    <h1>I build the tools<br>buildings are missing<span>.</span></h1>
-    <p class="lede">AI that reads cracks. Code that shows where a structure fails. Software that lets you hear a room before it is built.</p>
+    <div class="intro">
+      <h1>Architect.<br>Computational designer.<br>AI builder<span>.</span></h1>
+      <div class="intro-txt">
+        <p>Architect with a Master&rsquo;s in Architecture and professional experience in concept design and BIM/Revit development for complex projects, including data centers and educational buildings.</p>
+        <p>Now a Master&rsquo;s candidate in AI for Architecture &amp; Business Innovation at IAAC, Barcelona, applying machine learning, neural networks and computer vision to architecture and the built environment.</p>
+        <p class="open">Open to opportunities and collaborations at the intersection of Architecture, AI and the Built Environment.</p>
+      </div>
+    </div>
     <div class="cats" role="group" aria-label="Project categories"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="ai">Applied AI</button><button type="button" data-f="comp">Computational design</button><button type="button" data-f="arch">Architecture &amp; rendering</button></div>
     <div class="cards">
       <a class="card" data-cat="ai" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Applied AI</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>
@@ -543,12 +554,12 @@ body.cv .xh,body.cv .xy{opacity:1}
       <div><dt>Role</dt><dd>Architect · BIM and computational design<br>Applied AI for the built environment</dd></div>
       <div><dt>Experience</dt><dd>Senior Architect, Plan Libre International<br>4 years, data centers and French schools</dd></div>
       <div><dt>Studying</dt><dd>MAAI · IAAC Barcelona<br>AI for Architecture &amp; Business Innovation, 2026–27</dd></div>
-      <div><dt>Based</dt><dd>Barcelona · works remotely</dd></div>
-      <div><dt>Work with me</dt><dd>Freelance projects and collaborations</dd></div>
+      <div><dt>Based</dt><dd>Barcelona</dd></div>
+      <div><dt>Open to</dt><dd>Opportunities and collaborations in Architecture, AI and the Built Environment</dd></div>
     </dl>
   </div></aside>
   <div class="media">
-    <p class="bio s6">I am an architect who delivers complex buildings and builds the digital tools around them. Four years as Senior Architect taught me how a project is actually run: BIM coordination, consultants, deadlines and the details that make a design buildable. Today I add computational design and applied AI to that, so teams can check ideas earlier, automate repetitive work and make better-informed decisions.</p>
+    <p class="bio s6">I am an architect with a Master&rsquo;s in Architecture and professional experience in concept design and BIM/Revit development for complex projects, including data centers and educational buildings. I am now a Master&rsquo;s candidate in AI for Architecture &amp; Business Innovation at IAAC, Barcelona, specialising in machine learning, neural networks and computer vision applied to architecture and the built environment. My work combines architectural design and technical delivery with data-driven, AI-enabled workflows, connecting how buildings are designed with how intelligent tools can support them.</p>
     <div class="rows s3"><h4><span>What I can do for you</span><span>4</span></h4><ul><li><span><i class="o"></i><span class="t">BIM workflows on complex buildings</span></span></li><li><span><i class="o"></i><span class="t">Project delivery, design to development</span></span></li><li><span><i class="o"></i><span class="t">Custom tools in Rhino and Grasshopper</span></span></li><li><span><i class="o"></i><span class="t">Applied AI for architecture and data</span></span></li></ul></div>
     <div class="rows s3"><h4><span>How I work</span><span>4</span></h4><ul><li><span><i class="o"></i><span class="t">I start from the problem, then pick the tool</span></span></li><li><span><i class="o"></i><span class="t">I prototype early, so ideas get tested</span></span></li><li><span><i class="o"></i><span class="t">I state what is validated and what is not</span></span></li><li><span><i class="o"></i><span class="t">I document tools so teams can reuse them</span></span></li></ul></div>
     <div class="rows s6"><h4><span>Tools</span><span>4</span></h4><ul><li><span><i class="o"></i><span class="t">Revit · Rhino 8 · Grasshopper · Lumion</span></span></li><li><span><i class="o"></i><span class="t">GHPython and C# scripting · Arduino and Firefly sensing · Pachyderm acoustic simulation</span></span></li><li><span><i class="o"></i><span class="t">Python, Jupyter, scikit-learn · computer vision and multimodal models · Streamlit</span></span></li><li><span><i class="o"></i><span class="t">AI agents and MCP integrations · ComfyUI, ControlNet, Flux · architectural post-production</span></span></li></ul></div>

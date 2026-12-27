@@ -71,6 +71,7 @@ nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:
 #soundcheck .side-in{max-height:calc(100vh - var(--nav));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 @media (max-width:900px){#soundcheck .side-in{max-height:none;overflow:visible}}
 .tile.loop>video{object-fit:cover}
+.stat.scn{min-height:0;gap:10px}.stat.scn b{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em}.stat.scn span{color:var(--muted);max-width:110ch}
 .brief{display:flex;flex-direction:column;gap:5px}
 .brief .mono{color:var(--accent)}
 .brief p{font-size:15px!important;line-height:1.38!important;color:#d6d6d6}
@@ -151,6 +152,16 @@ a.gray:hover>img{filter:none}
 .card.txt .cap{position:static;width:100%;background:none}
 .wl{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-start;width:min(1080px,100%);font-weight:600;margin-top:28px}
 .wl a:hover{color:var(--accent)}
+/* welcome layout: centred nav, text from the left edge to mid-page, centred categories, links at the bottom */
+nav{position:sticky}
+.nav-links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.welcome{min-height:calc(100svh - var(--nav));align-items:stretch;text-align:left;padding-block:0 28px}
+.intro{width:100%;padding-top:10vh}
+.intro-txt{max-width:50%}
+.cats{width:100%;justify-content:center;margin-top:64px}
+.cards{align-self:center}
+.wl{width:100%;justify-content:center;margin-top:auto;padding-top:56px}
+@media (max-width:900px){.intro-txt{max-width:100%}}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.cards{grid-template-columns:1fr}}
 @media (max-width:900px){.tall{grid-row:auto;aspect-ratio:9/16;max-height:640px}}
@@ -420,12 +431,13 @@ body.cv .xh,body.cv .xy{opacity:1}
           <li>Live ear visualizer<small>reflections · spectrum · direction</small></li></ul></div>
       </div>
     </div>
-    <div class="tile s2 loop"><video src="media/sc/sc_out_3D.mp4" autoplay muted loop playsinline preload="auto" aria-label="Outdoor amphitheatre · 3D: line geometry, then materials, then the sound map"></video><span class="lab"><span>Outdoor amphitheatre · 3D</span></span></div>
-    <div class="tile s2 loop"><video src="media/sc/sc_out_Plan.mp4" autoplay muted loop playsinline preload="auto" aria-label="Outdoor amphitheatre · plan: line geometry, then materials, then the sound map"></video><span class="lab"><span>Outdoor amphitheatre · plan</span></span></div>
-    <div class="tile s2 loop"><video src="media/sc/sc_out_Long.mp4" autoplay muted loop playsinline preload="auto" aria-label="Outdoor amphitheatre · section: line geometry, then materials, then the sound map"></video><span class="lab"><span>Outdoor amphitheatre · section</span></span></div>
-    <div class="tile s2 loop"><video src="media/sc/sc_in_3D.mp4" autoplay muted loop playsinline preload="auto" aria-label="Indoor amphitheatre · 3D: line geometry, then materials, then the sound map"></video><span class="lab"><span>Indoor amphitheatre · 3D</span></span></div>
-    <div class="tile s2 loop"><video src="media/sc/sc_in_Plan.mp4" autoplay muted loop playsinline preload="auto" aria-label="Indoor amphitheatre · plan: line geometry, then materials, then the sound map"></video><span class="lab"><span>Indoor amphitheatre · plan</span></span></div>
-    <div class="tile s2 loop"><video src="media/sc/sc_in_Long.mp4" autoplay muted loop playsinline preload="auto" aria-label="Indoor amphitheatre · section: line geometry, then materials, then the sound map"></video><span class="lab"><span>Indoor amphitheatre · section</span></span></div>
+    <div class="stat s6 scn"><b>Same room, two set-ups</b><span>Indoor amphitheatre, made for DJ and rock. Both rows use the same band, one Y10P main speaker and one V-SUB subwoofer. Top: the main speaker is angled up, the room adds the reverberation this use needs, and the listener is happy. Bottom: the same speaker aimed straight at the seat, the sound arrives too dry, and the listener is not. Each clip runs lines, materials, then the sound map.</span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_happy_3D.mp4" autoplay muted loop playsinline preload="auto" aria-label="A · speaker angled up · 3D: line geometry, materials, then the sound map; listener happy"></video><span class="lab"><span>A · speaker angled up · 3D</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_happy_Plan.mp4" autoplay muted loop playsinline preload="auto" aria-label="A · speaker angled up · plan: line geometry, materials, then the sound map; listener happy"></video><span class="lab"><span>A · speaker angled up · plan</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_happy_Long.mp4" autoplay muted loop playsinline preload="auto" aria-label="A · speaker angled up · section: line geometry, materials, then the sound map; listener happy"></video><span class="lab"><span>A · speaker angled up · section</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_unhappy_3D.mp4" autoplay muted loop playsinline preload="auto" aria-label="B · speaker aimed at the seat · 3D: line geometry, materials, then the sound map; listener not happy"></video><span class="lab"><span>B · speaker aimed at the seat · 3D</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_unhappy_Plan.mp4" autoplay muted loop playsinline preload="auto" aria-label="B · speaker aimed at the seat · plan: line geometry, materials, then the sound map; listener not happy"></video><span class="lab"><span>B · speaker aimed at the seat · plan</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_unhappy_Long.mp4" autoplay muted loop playsinline preload="auto" aria-label="B · speaker aimed at the seat · section: line geometry, materials, then the sound map; listener not happy"></video><span class="lab"><span>B · speaker aimed at the seat · section</span></span></div>
     <div class="stat s2"><b>17</b><span>sample rooms, from a classroom to an open-air amphitheatre</span></div>
     <div class="stat s2"><b>46</b><span>materials in 7 octave bands, from published tables</span></div>
     <div class="stat s2"><b>72,000</b><span>rays traced per source, plus exact reflections to the 4th bounce</span></div>

@@ -106,15 +106,13 @@ a.gray:hover>img{filter:none}
 
 .tall{grid-row:span 2;aspect-ratio:auto}
 /* WELCOME */
-.welcome{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding-block:48px 56px;text-align:center}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding-block:36px 72px;text-align:center}
 .welcome h1{font:800 clamp(38px,7.4vw,112px)/.95 var(--f-display);letter-spacing:-.055em;white-space:normal;text-wrap:balance}
-.intro{width:min(1080px,100%);display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:end;text-align:left;padding-bottom:18px}
-.intro h1{font:800 clamp(30px,4.3vw,60px)/1 var(--f-display);letter-spacing:-.05em;white-space:normal}
-.intro-txt{display:flex;flex-direction:column;gap:12px;font-size:clamp(14.5px,1.25vw,17px);line-height:1.45;color:var(--muted)}
+.intro{width:min(1080px,100%);text-align:left;padding-top:8vh}
+.intro-txt{max-width:780px;display:flex;flex-direction:column;gap:20px;font:500 clamp(18px,1.9vw,26px)/1.38 var(--f-display);letter-spacing:-.015em;color:var(--muted)}
 .intro-txt p{margin:0}
 .intro-txt .open{color:var(--ink);font-weight:600}
-@media (max-width:760px){.intro{grid-template-columns:1fr;gap:20px}}
-.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;width:min(1080px,100%);margin-top:56px}
 .cats button{font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:8px 13px;cursor:pointer;transition:color .15s,border-color .15s}
 .cats button:hover{color:var(--ink);border-color:var(--ink)}
 .cats button.on{background:var(--ink);color:#000;border-color:var(--ink)}
@@ -133,7 +131,7 @@ a.gray:hover>img{filter:none}
 .card .cap small{font-size:13px;color:#b5b5b5}
 .card.txt{display:flex;align-items:flex-end}
 .card.txt .cap{position:static;width:100%;background:none}
-.wl{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;font-weight:600;margin-top:6px}
+.wl{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-start;width:min(1080px,100%);font-weight:600;margin-top:28px}
 .wl a:hover{color:var(--accent)}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.cards{grid-template-columns:1fr}}
@@ -220,15 +218,14 @@ body.cv .xh,body.cv .xy{opacity:1}
 <header class="hero" id="top">
   <div class="welcome px">
     <div class="intro">
-      <h1>Architect.<br>Computational designer.<br>AI builder<span>.</span></h1>
       <div class="intro-txt">
         <p>Architect with a Master&rsquo;s in Architecture and professional experience in concept design and BIM/Revit development for complex projects, including data centers and educational buildings.</p>
         <p>Now a Master&rsquo;s candidate in AI for Architecture &amp; Business Innovation at IAAC, Barcelona, applying machine learning, neural networks and computer vision to architecture and the built environment.</p>
         <p class="open">Open to opportunities and collaborations at the intersection of Architecture, AI and the Built Environment.</p>
       </div>
     </div>
-    <div class="cats" role="group" aria-label="Project categories"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="ai">Applied AI</button><button type="button" data-f="comp">Computational design</button><button type="button" data-f="arch">Architecture &amp; rendering</button></div>
-    <div class="cards">
+    <div class="cats" role="group" aria-label="Project categories"><button type="button" data-f="ai">Applied AI</button><button type="button" data-f="comp">Computational design</button><button type="button" data-f="arch">Architecture &amp; rendering</button></div>
+    <div class="cards" id="cards" hidden>
       <a class="card" data-cat="ai" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Applied AI</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>
       <a class="card" data-cat="ai" href="#neural-lab"><img src="media/neural_lab_poster.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Neural Lab</b><small>Weld X-ray defect detection</small></span></a>
       <a class="card" data-cat="comp" href="#gribble"><img src="media/gb/cover.jpg" alt="Gribble logo and name"><span class="cap"><i>Computational design</i><b>Gribble</b><small>Structural heatmap and collapse</small></span></a>
@@ -710,11 +707,12 @@ body.cv .xh,body.cv .xy{opacity:1}
 <script>
 /* welcome page: filter project cards by category */
 (function(){
-  var btns=[].slice.call(document.querySelectorAll('.cats button')),cards=[].slice.call(document.querySelectorAll('.card'));
+  var btns=[].slice.call(document.querySelectorAll('.cats button')),cards=[].slice.call(document.querySelectorAll('.card')),box=document.getElementById('cards');
   btns.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-f');
-    btns.forEach(function(x){x.classList.toggle('on',x===b);});
-    cards.forEach(function(c){var k=c.getAttribute('data-cat');c.hidden=!(f==='all'||k===f);});
+    var f=b.getAttribute('data-f'),was=b.classList.contains('on');
+    btns.forEach(function(x){x.classList.toggle('on',x===b&&!was);});
+    box.hidden=was;
+    cards.forEach(function(c){c.hidden=c.getAttribute('data-cat')!==f;});
   });});
 })();
 </script>

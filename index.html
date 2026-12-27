@@ -1,5 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Jerome Eid — Portfolio</title>
+<meta name="description" content="Jerome Eid, architect in Barcelona: BIM and complex project delivery, computational design and applied AI for the built environment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jeromgeid-ui.github.io/">
+<meta property="og:title" content="Jerome Eid — Architect · BIM · Applied AI">
+<meta property="og:description" content="Portfolio of Jerome Eid: architecture, BIM, computational design and AI tools for the built environment.">
+<meta property="og:image" content="https://jeromgeid-ui.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -152,6 +160,32 @@ a.gray:hover>img{filter:none}
 .card.txt .cap{position:static;width:100%;background:none}
 .wl{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-start;width:min(1080px,100%);font-weight:600;margin-top:28px}
 .wl a:hover{color:var(--accent)}
+/* welcome = project grid */
+.welcome{padding-block:28px 28px}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+.sort{display:flex;gap:6px}
+.sort button{font:500 11.5px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:7px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.sort button:hover{color:var(--ink);border-color:var(--ink)}
+.sort button.on{background:var(--ink);color:#000;border-color:var(--ink)}
+.cards{width:100%;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:14px;align-self:stretch}
+.card{aspect-ratio:1/1}
+.card .cap b{font-size:clamp(22px,1.9vw,30px)}
+.card .cap i{display:flex;align-items:center;gap:7px}
+.card .cap i::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.card[data-cat="comp"] .cap i{color:var(--med)}.card[data-cat="arch"] .cap i{color:var(--low)}
+.card::before{content:attr(data-yr);position:absolute;left:12px;top:11px;z-index:2;font:500 10.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:#d8d8d8;background:rgba(0,0,0,.6);padding:3px 7px}
+.card::after{content:attr(data-n);position:absolute;right:12px;top:11px;z-index:2;font:500 10.5px var(--f-mono);color:#9a9a9a}
+.card>video,.card>img{opacity:.8}
+.wl{padding-top:44px}
+.card.logo>img{object-fit:contain;object-position:center 30%;transform-origin:center 30%}.card.logo .cap b{display:none}
+@media (max-width:520px){.cards{grid-template-columns:1fr 1fr;gap:6px}.card .cap{padding:24px 10px 10px}.card .cap b{font-size:18px}.card .cap small{display:none}.card::after{display:none}}
+/* phone menu */
+.menu-btn{margin-left:auto;display:none;font:600 14px var(--f-display);background:transparent;color:var(--ink);border:1px solid var(--line2);padding:7px 12px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;transform:none;background:#000;border-bottom:1px solid var(--line);padding:6px 16px 12px}
+  nav.open .nav-links a{padding:12px 0;border-top:1px solid var(--line);font-size:17px}
+}
 /* welcome layout: centred nav, text from the left edge to mid-page, centred categories, links at the bottom */
 nav{position:sticky}
 .nav-links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
@@ -231,7 +265,8 @@ body.cv .xh,body.cv .xy{opacity:1}
 <div class="det" id="det" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><div class="xh v" id="xv" aria-hidden="true"></div><div class="xh h" id="xhh" aria-hidden="true"></div><div class="xy" id="xy" aria-hidden="true"></div>
 <nav class="px" aria-label="Main">
   <a class="brand" href="#top">JEROME EID<span>.</span></a>
-  <div class="nav-links">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <div class="nav-links" id="nav-links">
     <a href="#cat-ai">Applied AI</a>
     <a href="#cat-comp">Computational design</a>
     <a href="#cat-arch">Architecture</a>
@@ -242,27 +277,19 @@ body.cv .xh,body.cv .xy{opacity:1}
 
 <header class="hero" id="top">
   <div class="welcome px">
-    <div class="intro">
-      <div class="intro-txt">
-        <p>Architect with a Master&rsquo;s in Architecture and professional experience in concept design and BIM/Revit development for complex projects, including data centers and educational buildings.</p>
-        <p>Now a Master&rsquo;s candidate in AI for Architecture &amp; Business Innovation at IAAC, Barcelona, applying machine learning, neural networks and computer vision to architecture and the built environment.</p>
-        <p class="open">Open to opportunities and collaborations at the intersection of Architecture, AI and the Built Environment.</p>
-      </div>
-    </div>
-    <div class="cats" role="group" aria-label="Project categories"><button type="button" data-f="ai">Applied AI</button><button type="button" data-f="comp">Computational design</button><button type="button" data-f="arch">Architecture &amp; rendering</button></div>
-    <div class="cards" id="cards" hidden>
-      <a class="card" data-cat="ai" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Applied AI</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>
-      <a class="card" data-cat="ai" href="#neural-lab"><img src="media/neural_lab_poster.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Neural Lab</b><small>Weld X-ray defect detection</small></span></a>
-      <a class="card" data-cat="comp" href="#gribble"><img src="media/gb/cover.jpg" alt="Gribble logo and name"><span class="cap"><i>Computational design</i><b>Gribble</b><small>Structural heatmap and collapse</small></span></a>
-      <a class="card" data-cat="comp" href="#soundcheck"><img src="media/sc/cover.jpg" alt="SoundCheck logo and name"><span class="cap"><i>Computational design</i><b>SoundCheck</b><small>Hear a room before it is built</small></span></a>
-      <a class="card" data-cat="ai" href="#coursework"><img src="media/cw_unsup.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Coursework</b><small>AI Methods I, four methods, one city</small></span></a>
-      <a class="card" data-cat="arch" href="#archive"><img src="media/vz/G1eaaa.webp" alt=""><span class="cap"><i>Architecture &amp; rendering</i><b>Archive</b><small>Visualisation and concept work</small></span></a>
-      <a class="card" data-cat="arch" href="#tanzania"><img src="media/ar/th_tz.jpg" alt=""><span class="cap"><i>Architecture</i><b>National Control Center</b><small>Tanzania · site analysis to renderings</small></span></a>
-      <a class="card" data-cat="arch" href="#nahr-ibrahim"><img src="media/ar/th_nh.jpg" alt=""><span class="cap"><i>Architecture</i><b>Lycée Nahr Ibrahim</b><small>Connection gateway, Lebanon</small></span></a>
-      <a class="card" data-cat="arch" href="#benin"><img src="media/ar/th_bn.jpg" alt=""><span class="cap"><i>Architecture</i><b>Schools in Benin</b><small>2 teacher-training schools, 6 lycées</small></span></a>
-      <a class="card" data-cat="arch" href="#house-woods"><img src="media/ar/th_hw.jpg" alt=""><span class="cap"><i>Architecture</i><b>A House in the Woods</b><small>Concept house, Beit Mery</small></span></a>
-      <a class="card" data-cat="arch" href="#diploma"><img src="media/ar/th_dp.jpg" alt=""><span class="cap"><i>Architecture</i><b>Materials Center</b><small>Diploma project, 2016</small></span></a>
-      <a class="card txt" data-cat="about" href="#about"><span class="cap"><i>Profile</i><b>About</b><small>Background, skills and contact</small></span></a>
+    <div class="wtop"><span class="mono" id="wcount">Projects</span><div class="sort" role="group" aria-label="Sort projects"><button type="button" data-s="new" class="on">Newest</button><button type="button" data-s="old">Oldest</button><button type="button" data-s="az">A–Z</button></div></div>
+    <div class="cards" id="cards">
+      <a class="card" data-date="2026-10-01" data-yr="2026/27" data-cat="ai" href="#second-look"><video src="media/sl/tour.mp4" poster="media/sl/tour_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="cap"><i>Applied AI</i><b>Second Look</b><small>AI triage of building cracks</small></span></a>
+      <a class="card" data-date="2026-11-15" data-yr="Nov 2026" data-cat="ai" href="#neural-lab"><img src="media/neural_lab_poster.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Neural Lab</b><small>Weld X-ray defect detection</small></span></a>
+      <a class="card logo" data-date="2026-12-09" data-yr="Dec 2026" data-cat="comp" href="#gribble"><img src="media/gb/cover.jpg" alt="Gribble logo and name"><span class="cap"><i>Computational design</i><b>Gribble</b><small>Structural heatmap and collapse</small></span></a>
+      <a class="card logo" data-date="2026-12-20" data-yr="Ongoing" data-cat="comp" href="#soundcheck"><img src="media/sc/cover.jpg" alt="SoundCheck logo and name"><span class="cap"><i>Computational design</i><b>SoundCheck</b><small>Hear a room before it is built</small></span></a>
+      <a class="card" data-date="2026-09-30" data-yr="2026/27" data-cat="ai" href="#coursework"><img src="media/cw_unsup.jpg" alt=""><span class="cap"><i>Applied AI</i><b>Coursework</b><small>AI Methods I, four methods, one city</small></span></a>
+      <a class="card" data-date="2019-01-01" data-yr="Before AI" data-cat="arch" href="#archive"><img src="media/vz/G1eaaa.webp" alt=""><span class="cap"><i>Architecture &amp; rendering</i><b>Archive</b><small>Visualisation and concept work</small></span></a>
+      <a class="card" data-date="2024-06-03" data-yr="2022–26" data-cat="arch" href="#tanzania"><img src="media/ar/th_tz.jpg" alt=""><span class="cap"><i>Architecture</i><b>National Control Center</b><small>Tanzania · site analysis to renderings</small></span></a>
+      <a class="card" data-date="2024-06-02" data-yr="2022–26" data-cat="arch" href="#nahr-ibrahim"><img src="media/ar/th_nh.jpg" alt=""><span class="cap"><i>Architecture</i><b>Lycée Nahr Ibrahim</b><small>Connection gateway, Lebanon</small></span></a>
+      <a class="card" data-date="2024-06-01" data-yr="2022–26" data-cat="arch" href="#benin"><img src="media/ar/th_bn.jpg" alt=""><span class="cap"><i>Architecture</i><b>Schools in Benin</b><small>2 teacher-training schools, 6 lycées</small></span></a>
+      <a class="card" data-date="2021-01-01" data-yr="Personal · client" data-cat="arch" href="#house-woods"><img src="media/ar/th_hw.jpg" alt=""><span class="cap"><i>Architecture</i><b>A House in the Woods</b><small>Concept house, Beit Mery</small></span></a>
+      <a class="card" data-date="2016-06-01" data-yr="2016" data-cat="arch" href="#diploma"><img src="media/ar/th_dp.jpg" alt=""><span class="cap"><i>Architecture</i><b>Materials Center</b><small>Diploma project, 2016</small></span></a>
     </div>
     <p class="wl"><a href="https://github.com/jeromgeid-ui">GitHub ↗</a><a href="https://www.linkedin.com/in/jerome-eid-83220b128">LinkedIn ↗</a><a href="https://jeromeeid.artstation.com">ArtStation ↗</a></p>
   </div>
@@ -392,7 +419,7 @@ body.cv .xh,body.cv .xy{opacity:1}
       <div><dt>Status</dt><dd>Ongoing project · working concept product</dd></div>
       <div><dt>Team</dt><dd>Jerome Eid, founder<br>Jad Atoui, co-founder</dd></div>
       <div><dt>Type</dt><dd>Web app, runs in the browser<br>Room acoustics simulation<br>Rhino .3dm import</dd></div>
-      <div><dt>Link</dt><dd><a href="https://claude.ai/artifact/N47pgPZg4AxxWzVsoJkxAt">Open the live app ↗</a></dd></div>
+      <div><dt>Demo</dt><dd>Live app shown on request</dd></div>
     </dl>
     <p class="motto">Hear a room before it is built.</p>
     <div class="brief"><span class="mono">Problem</span><p>Acoustics is often checked late, once the shape and materials of a room are fixed. By then, fixing a bad room is slow and expensive.</p></div>
@@ -543,7 +570,7 @@ body.cv .xh,body.cv .xy{opacity:1}
 
 <section class="case" data-cat="arch" id="house-woods" aria-labelledby="hw-h">
   <aside class="side px"><div class="side-in">
-    <div class="back"><span>Architecture · Personal project</span><b>Lebanon</b></div>
+    <div class="back"><span>Architecture · Personal project, private client</span><b>Lebanon</b></div>
     <h2 id="hw-h">A House in the Woods</h2>
     <dl class="spec">
       <div><dt>Location</dt><dd>Beit Mery, Lebanon</dd></div>
@@ -608,6 +635,8 @@ body.cv .xh,body.cv .xy{opacity:1}
       <div><dt>Studying</dt><dd>MAAI · IAAC Barcelona<br>AI for Architecture &amp; Business Innovation, 2026–27</dd></div>
       <div><dt>Based</dt><dd>Barcelona</dd></div>
       <div><dt>Open to</dt><dd>Opportunities and collaborations in Architecture, AI and the Built Environment</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:jerom.g.eid@gmail.com">jerom.g.eid@gmail.com</a></dd></div>
+      <div><dt>CV</dt><dd><a href="Jerome_Eid_CV.pdf" download>Download the CV (PDF) ↓</a></dd></div>
     </dl>
   </div></aside>
   <div class="media">
@@ -624,7 +653,7 @@ body.cv .xh,body.cv .xy{opacity:1}
   <span class="mono">Contact</span>
   <a class="big" id="big-mail" href="#">Let's talk<span style="color:var(--accent)">.</span></a>
   <div class="foot">
-    <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="email" style="font-weight:600"></span><button class="copy" id="copy" type="button">Copy email</button></span>
+    <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="email" style="font-weight:600"></span><button class="copy" id="copy" type="button">Copy email</button><a class="copy" href="Jerome_Eid_CV.pdf" download style="text-decoration:none">Download CV</a></span>
     <div class="links" id="foot-links"></div>
   </div>
   <p class="mono" id="synced" style="margin-top:18px"></p>
@@ -760,15 +789,30 @@ body.cv .xh,body.cv .xy{opacity:1}
 </script>
 
 <script>
-/* welcome page: filter project cards by category */
+/* welcome page: all projects as squares, sortable by date or name */
 (function(){
-  var btns=[].slice.call(document.querySelectorAll('.cats button')),cards=[].slice.call(document.querySelectorAll('.card')),box=document.getElementById('cards');
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-f'),was=b.classList.contains('on');
-    btns.forEach(function(x){x.classList.toggle('on',x===b&&!was);});
-    box.hidden=was;
-    cards.forEach(function(c){c.hidden=c.getAttribute('data-cat')!==f;});
-  });});
+  var box=document.getElementById('cards'),btns=[].slice.call(document.querySelectorAll('.sort button')),cnt=document.getElementById('wcount');
+  var cards=[].slice.call(box.querySelectorAll('.card'));
+  function title(c){var b=c.querySelector('.cap b');return b?b.textContent.trim().toLowerCase():'';}
+  function apply(mode){
+    var list=cards.slice().sort(function(x,y){
+      if(mode==='az')return title(x).localeCompare(title(y));
+      var dx=x.getAttribute('data-date')||'',dy=y.getAttribute('data-date')||'';
+      return mode==='old'?dx.localeCompare(dy):dy.localeCompare(dx);});
+    list.forEach(function(c,i){c.setAttribute('data-n',(i<9?'0':'')+(i+1));box.appendChild(c);});
+    btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===mode);});
+    try{localStorage.setItem('je-sort',mode);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-s'));});});
+  if(cnt)cnt.textContent=cards.length+' projects';
+  var m='new';try{m=localStorage.getItem('je-sort')||'new';}catch(e){}
+  apply(m);
+})();
+/* phone menu */
+(function(){
+  var nav=document.querySelector('nav'),btn=document.querySelector('.menu-btn');if(!btn)return;
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu';});
+  [].forEach.call(document.querySelectorAll('.nav-links a'),function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='Menu';});});
 })();
 </script>
 <script>

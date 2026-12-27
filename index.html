@@ -61,6 +61,7 @@ nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:
 
 /* CASE: sticky spec sheet + media grid */
 .case{display:grid;grid-template-columns:minmax(280px,380px) 1fr;border-bottom:1px solid var(--line)}
+.case:not([hidden]) ~ .case:not([hidden]){border-top:6px solid #d9d9d9;margin-top:72px}
 .side{border-right:1px solid var(--line);min-width:0}
 .side-in{position:sticky;top:var(--nav);padding-block:22px 28px;display:flex;flex-direction:column;gap:18px}
 .back{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
@@ -70,6 +71,7 @@ nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:
 .motto{color:var(--accent);font-weight:700!important}
 #soundcheck .side-in{max-height:calc(100vh - var(--nav));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 @media (max-width:900px){#soundcheck .side-in{max-height:none;overflow:visible}}
+.tile.loop>video{object-fit:cover}
 .brief{display:flex;flex-direction:column;gap:5px}
 .brief .mono{color:var(--accent)}
 .brief p{font-size:15px!important;line-height:1.38!important;color:#d6d6d6}
@@ -419,15 +421,15 @@ body.cv .xh,body.cv .xy{opacity:1}
           <li>Live ear visualizer<small>reflections · spectrum · direction</small></li></ul></div>
       </div>
     </div>
-    <a class="tile wide s3" href="media/sc/scene_jazz.jpg" target="_blank" rel="noopener"><img src="media/sc/scene_jazz.jpg" alt="A jazz club with a singer, violin, double bass and piano, the walls coloured by loudness" loading="lazy"><span class="lab"><span>Jazz club · musicians placed in 3D</span><span class="arrow">↗</span></span></a>
-    <a class="tile wide s3" href="media/sc/theatre_3d.jpg" target="_blank" rel="noopener"><img src="media/sc/theatre_3d.jpg" alt="A theatre in 3D with the sound rays shown as points of light" loading="lazy"><span class="lab"><span>Theatre · rays travelling to the listener</span><span class="arrow">↗</span></span></a>
+    <div class="tile s2 loop"><video src="media/sc/sc_out_3D.mp4" autoplay muted loop playsinline preload="auto" aria-label="Outdoor amphitheatre · 3D: line geometry, then materials, then the sound map"></video><span class="lab"><span>Outdoor amphitheatre · 3D</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_out_Plan.mp4" autoplay muted loop playsinline preload="auto" aria-label="Outdoor amphitheatre · plan: line geometry, then materials, then the sound map"></video><span class="lab"><span>Outdoor amphitheatre · plan</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_out_Long.mp4" autoplay muted loop playsinline preload="auto" aria-label="Outdoor amphitheatre · section: line geometry, then materials, then the sound map"></video><span class="lab"><span>Outdoor amphitheatre · section</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_in_3D.mp4" autoplay muted loop playsinline preload="auto" aria-label="Indoor amphitheatre · 3D: line geometry, then materials, then the sound map"></video><span class="lab"><span>Indoor amphitheatre · 3D</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_in_Plan.mp4" autoplay muted loop playsinline preload="auto" aria-label="Indoor amphitheatre · plan: line geometry, then materials, then the sound map"></video><span class="lab"><span>Indoor amphitheatre · plan</span></span></div>
+    <div class="tile s2 loop"><video src="media/sc/sc_in_Long.mp4" autoplay muted loop playsinline preload="auto" aria-label="Indoor amphitheatre · section: line geometry, then materials, then the sound map"></video><span class="lab"><span>Indoor amphitheatre · section</span></span></div>
     <div class="stat s2"><b>17</b><span>sample rooms, from a classroom to an open-air amphitheatre</span></div>
     <div class="stat s2"><b>46</b><span>materials in 7 octave bands, from published tables</span></div>
     <div class="stat s2"><b>72,000</b><span>rays traced per source, plus exact reflections to the 4th bounce</span></div>
-    <a class="tile wide s3" href="media/sc/map_concert.jpg" target="_blank" rel="noopener"><img src="media/sc/map_concert.jpg" alt="Concert hall sound map: loud near the stage, fading towards the back" loading="lazy"><span class="lab"><span>Concert hall · sound map</span><span class="arrow">↗</span></span></a>
-    <a class="tile wide s3" href="media/sc/map_church.jpg" target="_blank" rel="noopener"><img src="media/sc/map_church.jpg" alt="Church sound map with a long reverberation" loading="lazy"><span class="lab"><span>Church · long reverberation</span><span class="arrow">↗</span></span></a>
-    <a class="tile wide s3" href="media/sc/map_jazz.jpg" target="_blank" rel="noopener"><img src="media/sc/map_jazz.jpg" alt="Jazz club sound map around a band and two loudspeakers" loading="lazy"><span class="lab"><span>Jazz club · band and loudspeakers</span><span class="arrow">↗</span></span></a>
-    <a class="tile wide s3" href="media/sc/rhino_classroom.jpg" target="_blank" rel="noopener"><img src="media/sc/rhino_classroom.jpg" alt="A classroom modelled in Rhino and opened in SoundCheck" loading="lazy"><span class="lab"><span>A Rhino model opened in SoundCheck</span><span class="arrow">↗</span></span></a>
     <div class="stat s2"><b>0–20 <small>%</small></b><span>T30 error by frequency on a measured 13 × 13 × 6.75 m classroom (Pachyderm 2.7.1: 5–25 %). One room so far.</span></div>
     <div class="stat s2"><b>372</b><span>automated tests, including mirror-box echo 1.117 s against 1.113 s</span></div>
     <div class="stat s2"><b>0</b><span>servers. All calculation runs in the browser</span></div>

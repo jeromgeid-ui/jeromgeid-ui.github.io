@@ -203,13 +203,9 @@ body.cv .xh,body.cv .xy{opacity:1}
 <nav class="px" aria-label="Main">
   <a class="brand" href="#top">JEROME EID<span>.</span></a>
   <div class="nav-links">
-    <a href="#second-look">Second Look</a>
-    <a href="#neural-lab">Neural Lab</a>
-    <a href="#gribble">Gribble</a>
-    <a href="#soundcheck">SoundCheck</a>
-    <a href="#tanzania" data-ids="tanzania nahr-ibrahim benin house-woods diploma">Architecture</a>
-    <a href="#coursework">Coursework<sup>(4)</sup></a>
-    <a href="#archive">Archive<sup>(10)</sup></a>
+    <a href="#cat-ai">Applied AI</a>
+    <a href="#cat-comp">Computational design</a>
+    <a href="#cat-arch">Architecture</a>
     <a href="#about">About</a>
   </div>
   <span><span class="dots" aria-hidden="true">·····</span><a class="nav-cta" id="nav-mail" href="#about">Contact Me</a></span>
@@ -267,7 +263,7 @@ body.cv .xh,body.cv .xy{opacity:1}
 
 <main>
 <!-- 01 SECOND LOOK -->
-<section class="case" id="second-look" aria-labelledby="sl-h">
+<section class="case" data-cat="ai" id="second-look" aria-labelledby="sl-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Applied AI · Studio project</span><b>2026/27</b></div>
     <h2 id="sl-h">Second Look</h2>
@@ -300,7 +296,7 @@ body.cv .xh,body.cv .xy{opacity:1}
 </section>
 
 <!-- 02 NEURAL / LAB -->
-<section class="case" id="neural-lab" aria-labelledby="nl-h">
+<section class="case" data-cat="ai" id="neural-lab" aria-labelledby="nl-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Applied AI · Hackathon project</span><b>Nov 2026</b></div>
     <h2 id="nl-h">Neural / Lab</h2>
@@ -326,7 +322,7 @@ body.cv .xh,body.cv .xy{opacity:1}
 </section>
 
 <!-- 03 GRIBBLE -->
-<section class="case" id="gribble" aria-labelledby="gb-h">
+<section class="case" data-cat="comp" id="gribble" aria-labelledby="gb-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Computational design · Hackathon project</span><b>Dec 2026</b></div>
     <h2 id="gb-h">Gribble</h2>
@@ -359,7 +355,7 @@ body.cv .xh,body.cv .xy{opacity:1}
 </section>
 
 <!-- 03b SOUNDCHECK -->
-<section class="case" id="soundcheck" aria-labelledby="sc-h">
+<section class="case" data-cat="comp" id="soundcheck" aria-labelledby="sc-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Computational design · Acoustics · Ongoing</span><b>2026</b></div>
     <h2 id="sc-h">SoundCheck</h2>
@@ -394,7 +390,7 @@ body.cv .xh,body.cv .xy{opacity:1}
 </section>
 
 <!-- 04 COURSEWORK -->
-<section class="case" id="coursework" aria-labelledby="cw-h">
+<section class="case" data-cat="ai" id="coursework" aria-labelledby="cw-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Applied AI · Coursework</span><b>(4)</b></div>
     <h2 id="cw-h">AI Methods I</h2>
@@ -409,24 +405,9 @@ body.cv .xh,body.cv .xy{opacity:1}
   <div class="media" id="cw-media"></div>
 </section>
 
-<!-- 04 ARCHIVE -->
-<section class="case" id="archive" aria-labelledby="ar-h">
-  <aside class="side px"><div class="side-in">
-    <div class="back"><span>Architecture &amp; rendering · Archive</span><b>(10)</b></div>
-    <h2 id="ar-h">Visualisation &amp; concept work</h2>
-    <dl class="spec">
-      <div><dt>Period</dt><dd>Before AI</dd></div>
-      <div><dt>Type</dt><dd>Interiors<br>Learning environments<br>Urban schemes · experimental series</dd></div>
-      <div><dt>Tools</dt><dd>Lumion · ComfyUI · post-production</dd></div>
-      <div><dt>Link</dt><dd><a id="artstation-link" href="#">ArtStation ↗</a></dd></div>
-    </dl>
-    <p>Hover a drawing to see the render. Click to open the project on ArtStation.</p>
-  </div></aside>
-  <div class="media" id="vzwall" style="grid-template-columns:repeat(5,1fr)"></div>
-</section>
 
 <!-- ARCHITECTURE -->
-<section class="case" id="tanzania" aria-labelledby="tz-h">
+<section class="case" data-cat="arch" id="tanzania" aria-labelledby="tz-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Architecture · Plan Libre International</span><b>Tanzania</b></div>
     <h2 id="tz-h">National Control Center</h2>
@@ -450,7 +431,7 @@ body.cv .xh,body.cv .xy{opacity:1}
   </div>
 </section>
 
-<section class="case" id="nahr-ibrahim" aria-labelledby="nh-h">
+<section class="case" data-cat="arch" id="nahr-ibrahim" aria-labelledby="nh-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Architecture · Plan Libre International</span><b>Lebanon</b></div>
     <h2 id="nh-h">Lycée Nahr Ibrahim</h2>
@@ -472,7 +453,7 @@ body.cv .xh,body.cv .xy{opacity:1}
   </div>
 </section>
 
-<section class="case" id="benin" aria-labelledby="bn-h">
+<section class="case" data-cat="arch" id="benin" aria-labelledby="bn-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Architecture · Plan Libre International</span><b>Benin</b></div>
     <h2 id="bn-h">Schools in Benin</h2>
@@ -502,7 +483,7 @@ body.cv .xh,body.cv .xy{opacity:1}
   </div>
 </section>
 
-<section class="case" id="house-woods" aria-labelledby="hw-h">
+<section class="case" data-cat="arch" id="house-woods" aria-labelledby="hw-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Architecture · Personal project</span><b>Lebanon</b></div>
     <h2 id="hw-h">A House in the Woods</h2>
@@ -523,7 +504,7 @@ body.cv .xh,body.cv .xy{opacity:1}
   </div>
 </section>
 
-<section class="case" id="diploma" aria-labelledby="dp-h">
+<section class="case" data-cat="arch" id="diploma" aria-labelledby="dp-h">
   <aside class="side px"><div class="side-in">
     <div class="back"><span>Architecture · Academic project</span><b>2016</b></div>
     <h2 id="dp-h">Experimental Center for Materials</h2>
@@ -540,6 +521,22 @@ body.cv .xh,body.cv .xy{opacity:1}
     <a class="tile s2" style="aspect-ratio:3/4" href="media/ar/dp2.jpg" target="_blank" rel="noopener"><img src="media/ar/dp2.jpg" alt="Plans of the center" loading="lazy"><span class="lab"><span>Plans</span><span class="arrow">↗</span></span></a>
     <a class="tile s2" style="aspect-ratio:3/4" href="media/ar/dp3.jpg" target="_blank" rel="noopener"><img src="media/ar/dp3.jpg" alt="Sections, elevations, render and interiors" loading="lazy"><span class="lab"><span>Sections, render, interiors</span><span class="arrow">↗</span></span></a>
   </div>
+</section>
+
+<!-- 04 ARCHIVE -->
+<section class="case" data-cat="arch" id="archive" aria-labelledby="ar-h">
+  <aside class="side px"><div class="side-in">
+    <div class="back"><span>Architecture &amp; rendering · Archive</span><b>(10)</b></div>
+    <h2 id="ar-h">Visualisation &amp; concept work</h2>
+    <dl class="spec">
+      <div><dt>Period</dt><dd>Before AI</dd></div>
+      <div><dt>Type</dt><dd>Interiors<br>Learning environments<br>Urban schemes · experimental series</dd></div>
+      <div><dt>Tools</dt><dd>Lumion · ComfyUI · post-production</dd></div>
+      <div><dt>Link</dt><dd><a id="artstation-link" href="#">ArtStation ↗</a></dd></div>
+    </dl>
+    <p>Hover a drawing to see the render. Click to open the project on ArtStation.</p>
+  </div></aside>
+  <div class="media" id="vzwall" style="grid-template-columns:repeat(5,1fr)"></div>
 </section>
 
 <!-- 05 ABOUT -->
@@ -723,13 +720,16 @@ body.cv .xh,body.cv .xy{opacity:1}
   function show(){
     var id=decodeURIComponent(location.hash.slice(1));
     if(id==='contact'){location.hash='about';return;}
-    var hit=null;cases.forEach(function(c){if(c.id===id)hit=c;});
-    cases.forEach(function(c){c.hidden=(c!==hit);});
-    hero.hidden=!!hit;
+    var isCat=id.indexOf('cat-')===0,cat=isCat?id.slice(4):null,hit=null,shown=[];
+    cases.forEach(function(c){if(c.id===id)hit=c;});
+    if(hit&&hit.getAttribute('data-cat'))cat=hit.getAttribute('data-cat');
+    cases.forEach(function(c){var on=isCat?c.getAttribute('data-cat')===cat:c===hit;c.hidden=!on;if(on)shown.push(c);});
+    var any=shown.length>0;
+    hero.hidden=any;
     document.getElementById('contact').hidden=(id!=='about');
-    navA.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id||(!!id&&(' '+(a.getAttribute('data-ids')||'')+' ').indexOf(' '+id+' ')>-1));});
-    [].forEach.call((hit||hero).querySelectorAll('video[autoplay]'),function(v){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}});
-    if(!first||hit)scrollTo(0,0);first=false;
+    navA.forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',h==='#'+id||(!!cat&&h==='#cat-'+cat));});
+    (any?shown:[hero]).forEach(function(el){[].forEach.call(el.querySelectorAll('video[autoplay]'),function(v){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}});});
+    if(!first||any)scrollTo(0,0);first=false;
   }
   addEventListener('hashchange',show);show();
 })();

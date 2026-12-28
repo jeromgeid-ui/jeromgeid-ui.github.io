@@ -189,14 +189,15 @@ a.gray:hover>img{filter:none}
   -webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .net-list::-webkit-scrollbar{display:none}
 .net-list:focus{outline:none}
-.net-list li{scroll-snap-align:center;height:64px;display:flex;align-items:center;gap:12px;padding:0 26px 0 18px;cursor:pointer;color:var(--dim);transition:color .25s}
+.net-list li{scroll-snap-align:center;height:72px;display:flex;align-items:center;gap:12px;padding:0 26px 0 18px;cursor:pointer;color:var(--dim);transition:color .25s}
 .net-list li .n{font:500 10.5px var(--f-mono);width:20px}
 .net-list li .tt{display:flex;flex-direction:column;min-width:0;flex:1}
 .net-list li b{font:800 19px/1.05 var(--f-display);letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .25s}
 .net-list li small{font:500 10px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
 .net-list li:hover{color:var(--muted)}
 .net-list li.on{color:var(--ink)}
-.net-list li.on b{font-size:25px}
+.net-list li.on b{font-size:clamp(28px,2.3vw,38px);white-space:normal;line-height:.95}
+.net-list li.on small{font-size:11px}
 .net-list li.on small{color:var(--c)}
 .net-nodes{position:absolute;inset:36px 0 0 0;pointer-events:none;z-index:2}
 .nn{position:absolute;transform:translateY(-50%);font:500 11px/1 var(--f-mono);letter-spacing:.02em;color:#7a7a7a;background:#050505;border:1px solid #1c1c1c;padding:4px 7px;white-space:nowrap;pointer-events:auto;cursor:default;transition:color .25s,border-color .25s,background .25s}
@@ -233,7 +234,8 @@ a.gray:hover>img{filter:none}
 .net-svg .halo{fill:none;stroke:var(--c);stroke-opacity:.35;animation:halo 2.4s ease-out infinite}
 @keyframes halo{from{r:6;stroke-opacity:.5}to{r:22;stroke-opacity:0}}
 @media (prefers-reduced-motion:reduce){.net-svg .act{animation:none;stroke-dashoffset:0}.net-svg .halo{display:none}.net-panel>*{animation:none}}
-@media (max-width:1000px){.net{display:none}.view{display:none}}
+@media (max-width:1100px){.net{display:none}.view{display:none}}
+.net.tight .nn{font-size:10px;padding:3px 5px}.net.tight .net-list li b{font-size:17px}.net.tight .net-list li.on b{font-size:26px}
 .card.logo>img{object-fit:contain;object-position:center 30%;transform-origin:center 30%}.card.logo .cap b{display:none}
 @media (max-width:520px){.cards{grid-template-columns:1fr 1fr;gap:6px}.card .cap{padding:24px 10px 10px}.card .cap b{font-size:18px}.card .cap small{display:none}.card::after{display:none}}
 /* phone menu */
@@ -913,7 +915,7 @@ body.cv .xh,body.cv .xy{opacity:1}
    'coursework':{s:['data','dl','cv'],o:['research','model'],ctx:'IAAC MaAI · term 1 · Team 1',t:'Four days, four methods, one city: from cleaning a survey to ranking New York facades for inspection and detecting defects in photos.',tags:['Data cleaning & EDA','Supervised','Unsupervised','Neural networks']},
    'tanzania':{s:['site','bim','design','viz'],o:['research','dd','render'],ctx:'Plan Libre International · Senior Architect',t:'A national control center studied on two sites, Dodoma and Arusha, read through climate, wind and sun. 4,033 m² on the Dodoma scheme.',tags:['Site analysis','DD drawings','Renderings','Revit']},
    'nahr-ibrahim':{s:['bim','design','viz'],o:['dd','render'],ctx:'Plan Libre International · Senior Architect',t:'A connection gateway for the Lycée Nahr Ibrahim: a ramp and walkway linking the existing levels of the school.',tags:['Ramp and walkway','Plan & section','Revit']},
-   'benin':{s:['site','bim','design'],o:['concept','dd'],ctx:'Plan Libre International · Senior Architect',t:'2 teacher-training schools and 6 science lycées: bioclimatic buildings in earth and brick around planted patios.',tags:['Campus design','Bioclimatic','Earth & brick','Revit']},
+   'benin':{s:['site','bim','design','viz'],o:['concept','dd','render'],ctx:'Plan Libre International · Senior Architect',t:'2 teacher-training schools and 6 science lycées: bioclimatic buildings in earth and brick around planted patios.',tags:['Campus design','Bioclimatic','Earth & brick','Revit','Renderings']},
    'house-woods':{s:['design'],o:['concept'],ctx:'Personal project, private client · Beit Mery',t:'A concept house in recyclable metal on two levels, with a terrace built around an existing pine tree. Construction on hold.',tags:['Concept house','Recyclable metal']},
    'archive':{s:['viz','design'],o:['render'],ctx:'Visualisation & concept work',t:'Interiors, learning environments and urban schemes, drawn and rendered.',tags:['Lumion','ComfyUI','Post-production']},
    'diploma':{s:['design','viz'],o:['concept','render'],ctx:'Diploma project · ALBA, Lebanon · 2016',t:'An experimental center for architectural and engineering materials, built up as stacked volumes of different heights.',tags:['Plans & sections','Rendering']}
@@ -933,16 +935,22 @@ body.cv .xh,body.cv .xy{opacity:1}
     e.addEventListener('mouseenter',function(){hov=k[0];draw();});e.addEventListener('mouseleave',function(){hov=null;draw();});});
   OUT.forEach(function(k){var e=mk('span','nn',k[1]);var n=items.filter(function(it){return it.d.o.indexOf(k[0])>=0;}).length;e.appendChild(mk('i','',String(n)));nodesBox.appendChild(e);outEls[k[0]]=e;});
   var sel=-1,hov=null,G={};
-  function geo(){var r=net.getBoundingClientRect(),W=r.width,H=r.height,lw=Math.max(230,Math.min(300,W*.2)),pw=Math.max(300,Math.min(400,W*.27));
+  function geo(){var r=net.getBoundingClientRect(),W=r.width,H=r.height,lw=Math.max(230,Math.min(360,W*.21)),pw=Math.max(290,Math.min(400,W*.27));
     net.style.setProperty('--lw',lw+'px');net.style.setProperty('--pw',pw+'px');
-    var top=36,x1=lw,xp=W-pw,x2=x1+(xp-x1)*.24,x3=x1+(xp-x1)*.62;
+    var top=36,x1=lw,xp=W-pw;
+    net.classList.remove('tight');
+    function mx(o){var m=0;Object.keys(o).forEach(function(k){m=Math.max(m,o[k].offsetWidth);});return m;}
+    var sm=mx(skEls),om=mx(outEls),gap=(xp-x1-sm-om-20)/3;
+    if(gap<70){net.classList.add('tight');sm=mx(skEls);om=mx(outEls);gap=(xp-x1-sm-om-20)/3;}
+    gap=Math.max(gap,24);
+    var x2=x1+gap,x3=x2+10+sm+gap;
     G={r:r,W:W,H:H,lw:lw,pw:pw,top:top,x1:x1,x2:x2,x3:x3,xp:xp};
     function spread(n,i){var a=top+40,b=H-44;return a+(b-a)*(n===1?.5:i/(n-1));}
     SK.forEach(function(k,i){G['s_'+k[0]]=spread(SK.length,i);});OUT.forEach(function(k,i){G['o_'+k[0]]=spread(OUT.length,i);});
     var hs=['h1','h2','h3','h4'],hx=[18,x2,x3,xp+22];hs.forEach(function(h,i){document.getElementById(h).style.left=hx[i]+'px';});
     SK.forEach(function(k){var e=skEls[k[0]];e.style.left=(x2+10)+'px';e.style.top=(G['s_'+k[0]]-top)+'px';});
     OUT.forEach(function(k){var e=outEls[k[0]];e.style.left=(x3+10)+'px';e.style.top=(G['o_'+k[0]]-top)+'px';});}
-  function py(it){var lr=it.li.getBoundingClientRect();return lr.top+lr.height/2-G.r.top;}
+  function py(it){var lr=it.li.getBoundingClientRect();return lr.top+lr.height/2-net.getBoundingClientRect().top;}
   function curve(xa,ya,xb,yb,cls,col){var p=document.createElementNS(NS,'path'),dx=(xb-xa)*.5;p.setAttribute('d','M'+xa+' '+ya+' C'+(xa+dx)+' '+ya+' '+(xb-dx)+' '+yb+' '+xb+' '+yb);p.setAttribute('class',cls);if(col)p.style.setProperty('--c',col);if(cls==='act')p.setAttribute('pathLength','1');return p;}
   function dot(x,y,r,cls,col){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('class',cls);if(col)c.style.setProperty('--c',col);return c;}
   function wEnd(e){return e.offsetLeft+e.offsetWidth;}
@@ -984,15 +992,15 @@ body.cv .xh,body.cv .xy{opacity:1}
   var raf=0;function onScroll(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var lr=list.getBoundingClientRect(),mid=lr.top+lr.height/2,best=0,bd=1e9;lis.forEach(function(l,j){var r=l.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=j;}});if(best!==sel)select(best);else draw();});}
   list.addEventListener('scroll',onScroll,{passive:true});
   list.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();go(sel+1);}if(e.key==='ArrowUp'){e.preventDefault();go(sel-1);}});
-  function layout(){if(net.hidden||!net.offsetWidth)return;geo();list.style.paddingTop=list.style.paddingBottom=Math.max(0,(G.H-36)/2-32)+'px';if(sel<0){select(0);list.scrollTop=0;}draw();}
+  function layout(){if(net.hidden||!net.offsetWidth)return;geo();list.style.paddingTop=list.style.paddingBottom=Math.max(0,(G.H-36)/2-36)+'px';if(sel<0){select(0);list.scrollTop=0;}draw();}
   window.addEventListener('resize',layout);
   // view switch: network or grid
   var vb=[].slice.call(document.querySelectorAll('.view button')),grid=document.getElementById('cards'),sortbar=document.getElementById('sortbar');
-  function view(v){var small=matchMedia('(max-width:1000px)').matches;if(small)v='grid';net.hidden=(v!=='net');grid.hidden=(v==='net');sortbar.style.display=(v==='net')?'none':'';vb.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});try{localStorage.setItem('je-view',v);}catch(e){}if(v==='net')requestAnimationFrame(layout);}
+  function view(v){var small=matchMedia('(max-width:1100px)').matches;if(small)v='grid';net.hidden=(v!=='net');grid.hidden=(v==='net');sortbar.style.display=(v==='net')?'none':'';vb.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});try{localStorage.setItem('je-view',v);}catch(e){}if(v==='net')requestAnimationFrame(layout);}
   vb.forEach(function(b){b.addEventListener('click',function(){view(b.getAttribute('data-v'));});});
   var v0='net';try{v0=localStorage.getItem('je-view')||'net';}catch(e){}
   view(v0);
-  matchMedia('(max-width:1000px)').addEventListener('change',function(){view(v0);});
+  matchMedia('(max-width:1100px)').addEventListener('change',function(){view(v0);});
   window.addEventListener('hashchange',function(){setTimeout(layout,50);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 })();

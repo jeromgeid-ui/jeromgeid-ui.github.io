@@ -322,7 +322,7 @@ nav{position:sticky}
 /* About, visual */
 .ab-line{font-size:clamp(24px,2.8vw,40px)!important;line-height:1.05!important}
 .ab-box{border:1px solid var(--line);background:var(--tile);min-width:0}
-.ab-box h4{margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:flex;justify-content:space-between}
+.ab-box h4{margin:0;padding:14px 16px;align-items:baseline;border-bottom:1px solid var(--line);font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:flex;justify-content:space-between}
 .ab-ic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ab-svc,.ab-steps{display:grid;grid-template-columns:repeat(4,1fr)}
 .ab-svc>div,.ab-steps>div{display:flex;flex-direction:column;gap:14px;padding:20px 16px 18px;border-right:1px solid var(--line);color:var(--accent);position:relative}
@@ -349,6 +349,7 @@ nav{position:sticky}
 .ab-tool .lg img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;background:#111}
 .ab-tool small{font-size:11.5px;line-height:1.2;color:var(--muted)}
 .ab-tool:hover .lg{border-color:var(--accent)}
+.ab-box h4 span:first-child{font:700 clamp(18px,1.5vw,22px)/1.1 var(--f-display);letter-spacing:-.025em;text-transform:none;color:var(--ink)}
 .ab-tt2{display:flex;flex-wrap:wrap;gap:6px}
 .ab-t{border:1px solid var(--line2);border-radius:8px;padding:8px 11px;font:600 14px/1.1 var(--f-display);letter-spacing:-.01em;color:var(--ink);background:var(--bg);transition:border-color .15s}
 .ab-t small{display:block;font:500 9.5px/1.3 var(--f-mono);letter-spacing:.03em;color:var(--muted);margin-top:4px;text-transform:uppercase}
@@ -776,7 +777,6 @@ body.cv .xh,body.cv .xy{opacity:1}
     <div class="ab-box s6"><h4><span>Path</span><span>2008 → now</span></h4><ol class="ab-tl"><li><span class="y">2008–16</span><i></i><b>ALBA</b><small>Master of Architecture</small></li><li><span class="y">2016–22</span><i></i><b>DA Projects</b><small>Project Architect</small></li><li><span class="y">2022–26</span><i></i><b>Plan Libre International</b><small>Project Manager · Senior Architect</small></li><li><span class="y">2026–27</span><i></i><b>IAAC Barcelona</b><small>MaAI · AI for Architecture</small></li></ol></div>
     <div class="ab-box s6"><h4><span>Tools</span><span>17</span></h4><div class="ab-tools"><div class="ab-tg"><span class="ab-tgh">BIM &amp; CAD</span><div class="ab-tt2"><span class="ab-t">Revit</span><span class="ab-t">AutoCAD</span><span class="ab-t">SketchUp</span></div></div><div class="ab-tg"><span class="ab-tgh">Computational</span><div class="ab-tt2"><span class="ab-t">Rhino 8</span><span class="ab-t">Grasshopper</span><span class="ab-t">Python</span><span class="ab-t">C++</span></div></div><div class="ab-tg"><span class="ab-tgh">Visualisation</span><div class="ab-tt2"><span class="ab-t">Lumion</span><span class="ab-t">V-Ray</span><span class="ab-t">D5 Render</span><span class="ab-t">Adobe Suite</span><span class="ab-t">ComfyUI</span></div></div><div class="ab-tg"><span class="ab-tgh">AI &amp; data</span><div class="ab-tt2"><span class="ab-t">Claude Code</span><span class="ab-t">AI agents</span><span class="ab-t">Computer vision<small>U-Net · YOLO · CrackSeg · SAM 3.1</small></span><span class="ab-t">Machine learning</span><span class="ab-t">Data cleaning</span></div></div></div></div>
     <div class="ab-box s6"><h4><span>How I work</span><span>4 steps</span></h4><div class="ab-steps"><div><span class="n">01</span><span class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><b>Problem first</b></div><div><span class="n">02</span><span class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-9 9H5v-7z"/><path d="M11 6l7 7"/></svg></span><b>Prototype early</b></div><div><span class="n">03</span><span class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 12.5l3 3 6-7"/></svg></span><b>State what is validated</b></div><div><span class="n">04</span><span class="ab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 12h7M9 16h7"/></svg></span><b>Document for reuse</b></div></div></div>
-    <div class="rows s6"><h4><span>More projects</span><span id="more-count"></span></h4><ul id="more"></ul></div>
   </div>
 </section>
 </main>
@@ -906,8 +906,8 @@ body.cv .xh,body.cv .xy{opacity:1}
   var hidden=D.hidden||[];
   var more=[{t:'UrbanPulse',m:'Streamlit app · space use'}].concat(D.repos.filter(function(r){return hidden.indexOf(r.name)<0;}).map(function(r){return {t:r.title||r.name,m:(r.language||'Repo'),u:r.url||(D.github+'/'+r.name)};}));
   more.push({t:'All repositories on GitHub',m:'github',u:D.github});
-  document.getElementById('more').innerHTML=more.map(function(x){var inner='<i class="o"></i><span class="t">'+esc(x.t)+'</span><span class="m">'+esc(x.m)+'</span>'+(x.u?'<span>→</span>':'');return '<li>'+(x.u?'<a href="'+esc(x.u)+'">'+inner+'</a>':'<span>'+inner+'</span>')+'</li>';}).join('');
-  document.getElementById('more-count').textContent=more.length;
+  if(document.getElementById('more'))document.getElementById('more').innerHTML=more.map(function(x){var inner='<i class="o"></i><span class="t">'+esc(x.t)+'</span><span class="m">'+esc(x.m)+'</span>'+(x.u?'<span>→</span>':'');return '<li>'+(x.u?'<a href="'+esc(x.u)+'">'+inner+'</a>':'<span>'+inner+'</span>')+'</li>';}).join('');
+  if(document.getElementById('more-count'))document.getElementById('more-count').textContent=more.length;
 
   /* nav: highlight the section in view */
   var navA=[].slice.call(document.querySelectorAll('.nav-links a, .nav-about'));

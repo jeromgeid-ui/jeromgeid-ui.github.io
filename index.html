@@ -960,7 +960,7 @@ body.cv .xh,body.cv .xy{opacity:1}
     [G.x1,G.x2,G.x3,G.xp].forEach(function(x){var l=document.createElementNS(NS,'line');l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',36);l.setAttribute('y2',H);l.setAttribute('class','guide');frag.appendChild(l);});
     // base layer: every project to every skill it used, every skill to every output it led to
     var pair={};
-    items.forEach(function(it){var y=py(it);if(y<0||y>H)return;it.d.s.forEach(function(s){frag.appendChild(curve(G.x1,y,G.x2,G['s_'+s],'base'));});});
+    items.forEach(function(it){var y=py(it);if(y<40||y>H-4)return;it.d.s.forEach(function(s){frag.appendChild(curve(G.x1,y,G.x2,G['s_'+s],'base'));});});
     items.forEach(function(it){it.d.s.forEach(function(s){it.d.o.forEach(function(o){pair[s+'|'+o]=1;});});});
     Object.keys(pair).forEach(function(k){var a=k.split('|');frag.appendChild(curve(wEnd(skEls[a[0]]),G['s_'+a[0]],G.x3,G['o_'+a[1]],'base'));});
     OUT.forEach(function(k){frag.appendChild(curve(wEnd(outEls[k[0]]),G['o_'+k[0]],G.xp,G.H/2,'base'));});
@@ -974,7 +974,7 @@ body.cv .xh,body.cv .xy{opacity:1}
       cur.d.o.forEach(function(o){var q=curve(wEnd(outEls[o]),G['o_'+o],G.xp,G.H/2,'act',col);if(again)q.style.animation='none',q.style.strokeDashoffset='0';else q.style.animationDelay='.5s';frag.appendChild(q);});
       animKey=key;}
     // dots
-    items.forEach(function(it){var y=py(it);if(y<0||y>H)return;frag.appendChild(dot(G.x1,y,it.i===sel?5:2.5,'pdot'+(it.i===sel?' on':''),COL[it.cat]));});
+    items.forEach(function(it){var y=py(it);if(y<40||y>H-4)return;frag.appendChild(dot(G.x1,y,it.i===sel?5:2.5,'pdot'+(it.i===sel?' on':''),COL[it.cat]));});
     if(cur){var h=dot(G.x1,py(cur),6,'halo',col);frag.appendChild(h);}
     SK.forEach(function(k){var on=cur&&cur.d.s.indexOf(k[0])>=0;frag.appendChild(dot(G.x2,G['s_'+k[0]],on?4.5:3,'dot'+(on?' on':''),col));skEls[k[0]].classList.toggle('on',!!on);skEls[k[0]].style.setProperty('--c',col);skEls[k[0]].classList.toggle('hov',hov===k[0]);});
     OUT.forEach(function(k){var on=cur&&cur.d.o.indexOf(k[0])>=0;frag.appendChild(dot(G.x3,G['o_'+k[0]],on?4.5:3,'dot'+(on?' on':''),col));outEls[k[0]].classList.toggle('on',!!on);outEls[k[0]].style.setProperty('--c',col);});

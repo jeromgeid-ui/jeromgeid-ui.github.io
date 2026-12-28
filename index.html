@@ -811,15 +811,58 @@ body.cv .xh,body.cv .xy{opacity:1}
     return '<a class="stat s3" href="'+esc(c.url)+'"><b style="font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em">'+esc(c.title)+'</b><span>'+esc(c.description)+'</span></a>';
   }).join('');
 
+  /* one drawing per archive project, each traced from what its render shows */
+  var DRAW=(function(){
+    var G='#bdbdbd',O='#ff4d00';
+    function L(a,b,c,d,k,o){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(k||G)+'" stroke-width=".8"'+(o?' stroke-opacity="'+o+'"':'')+'/>';}
+    function P(d,k,o){return '<path d="'+d+'" fill="none" stroke="'+(k||G)+'" stroke-width=".8" stroke-linejoin="round"'+(o?' stroke-opacity="'+o+'"':'')+'/>';}
+    function B(x,y,w,h,k,o){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none" stroke="'+(k||G)+'" stroke-width=".8"'+(o?' stroke-opacity="'+o+'"':'')+'/>';}
+    function C(x,y,r,k,o){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+(k||G)+'" stroke-width=".8"'+(o?' stroke-opacity="'+o+'"':'')+'/>';}
+    return [
+     function(){ /* Urban Academic Ecosystem: campus site plan, blocks around the sports field */
+      var g='<g transform="rotate(-18 45 60)">'+B(32,40,30,20,O)+B(35,43,24,14,O,.6)+L(47,40,47,60,O,.6);
+      [[8,14,18,8],[30,12,22,8],[56,16,16,8],[8,30,8,22],[70,32,8,22],[10,66,20,8],[36,68,26,8],[68,62,10,18],[14,84,24,8],[44,86,22,8]].forEach(function(r){g+=B(r[0],r[1],r[2],r[3]);});
+      return g+'</g>'+P('M0 104 Q40 96 90 108',G,.5)+P('M0 8 L90 22',G,.4);},
+     function(){ /* The Learning Courtyard: 3-storey facade with balcony rails, a tree and a slide */
+      var g=B(8,18,74,72);for(var f=0;f<3;f++){var y=24+f*22;g+=L(8,y+14,82,y+14);for(var x=12;x<80;x+=6)g+=L(x,y+8,x,y+14,G,.6);g+=L(8,y+8,82,y+8,G,.6);}
+      g+=L(30,96,30,70,O)+C(30,62,12,O)+C(24,56,6,O,.6)+C(37,58,6,O,.6);
+      g+=P('M60 68 Q76 74 70 90 Q66 100 84 102',O)+L(6,104,86,104);return g;},
+     function(){ /* The Social Hub: ceiling slats, pendant lamps, counter in perspective */
+      var g='';for(var k=0;k<7;k++)g+=L(4,10+k*4,86,14+k*4,G,.7);
+      [22,45,68].forEach(function(x,i){var y=50+i*3;g+=L(x,38,x,y)+P('M'+(x-7)+' '+(y+6)+' Q'+x+' '+(y-4)+' '+(x+7)+' '+(y+6)+' Z',O);});
+      g+=P('M6 84 L84 76 L84 88 L6 100 Z')+L(6,92,84,82,G,.6)+L(20,98,20,112)+L(60,86,60,108);return g;},
+     function(){ /* The Vaulted Canopy: vault ribs on columns over a round court */
+      var g='';for(var k=0;k<6;k++){var x=9+k*12;g+=P('M'+x+' 40 Q'+(x+6)+' 20 '+(x+12)+' 40',O);g+=L(x,40,x,74);}
+      g+=L(81,40,81,74)+L(9,40,81,40,O,.6)+'<ellipse cx="45" cy="96" rx="32" ry="9" fill="none" stroke="'+G+'" stroke-width=".8"/>'+L(4,82,86,82,G,.5);return g;},
+     function(){ /* Monolithic Hearth: two tall columns, TV wall, low sofa */
+      var g=L(22,8,22,96,O)+L(26,8,26,96,O)+L(60,8,60,96,O)+L(64,8,64,96,O);
+      g+=B(32,30,22,14)+B(34,32,18,10,G,.5);for(var y=20;y<70;y+=10)g+=L(30,y,56,y,G,.3);
+      g+=P('M10 80 L78 80 L78 92 L10 92 Z')+L(10,84,78,84,G,.6)+L(4,100,86,100);return g;},
+     function(){ /* Residence HM: sputnik chandelier in a long room */
+      var g=L(45,4,45,30,O);[[20,22],[70,22],[26,38],[64,38],[34,14],[56,14],[45,44],[16,32],[74,32]].forEach(function(p){g+=L(45,30,p[0],p[1],O)+C(p[0],p[1],2.4,O);});
+      g+=L(4,60,30,70)+L(86,60,60,70)+L(30,70,60,70)+L(30,70,30,104)+L(60,70,60,104)+L(4,112,30,104)+L(86,112,60,104);
+      g+=P('M8 96 L28 96 L28 104 L8 108 Z',G,.7);return g;},
+     function(){ /* Apartment C.H: arc floor lamp, sofa, coffee table */
+      var g=P('M14 100 Q16 22 66 26',O)+P('M58 32 Q66 20 74 32 Z',O)+L(66,32,66,44,O,.5)+L(8,100,20,100,O);
+      g+=P('M22 70 L82 70 L82 88 L22 88 Z')+L(22,76,82,76,G,.6)+L(52,70,52,88,G,.6);
+      g+=P('M30 98 L74 98 L68 106 L36 106 Z')+L(4,112,86,112,G,.5);return g;},
+     function(){ /* Mega-platform: technical grid, pipes and nodes */
+      var g='';for(var x=10;x<90;x+=16)g+=L(x,6,x,114,G,.35);for(var y=12;y<120;y+=16)g+=L(2,y,88,y,G,.35);
+      g+=P('M4 30 L30 30 Q36 30 36 36 L36 60 Q36 66 42 66 L86 66',O)+P('M4 84 L56 84 Q62 84 62 78 L62 20 Q62 14 68 14 L86 14',O)+P('M18 110 L18 96 Q18 90 24 90 L50 90',O,.7);
+      [[36,48],[62,44],[50,90],[18,30]].forEach(function(p){g+=C(p[0],p[1],4,O);});g+=C(74,100,9)+C(74,100,5,G,.6);return g;},
+     function(){ /* Emergence: city block above, rippling reflection below */
+      var g='',hs=[22,34,28,46,40,30,52,36,26,38];for(var k=0;k<10;k++){var x=6+k*8,h=hs[k];g+=B(x,62-h,8,h,G,.9);}
+      g+=L(2,62,88,62,O);for(var r=0;r<9;r++){var y=68+r*5,a=2+r*.5;g+=P('M6 '+y+' Q16 '+(y-a)+' 26 '+y+' T46 '+y+' T66 '+y+' T86 '+y,O,(1-r/11).toFixed(2));}return g;},
+     function(){ /* Résonance: pixel mosaic, rows of blocks of different widths */
+      var g='',rows=[[6,14,8,20,10,12],[10,6,22,8,16,12],[18,10,6,14,8,18],[8,24,10,6,20,6],[14,8,12,18,6,16],[6,16,20,8,10,14],[20,8,6,12,16,12],[12,18,8,10,6,20]];
+      rows.forEach(function(r,ri){var x=6,y=12+ri*12;r.forEach(function(w,ci){if((ri+ci)%4!==3)g+=B(x,y,w-1.5,9,((ri*3+ci)%7===2)?O:G,((ri*5+ci)%3===0)?.5:1);x+=w;});});
+      return g;}
+    ];
+  })();
   /* archive: line drawing, render on hover, links into each ArtStation project */
   var works=[['Urban Academic Ecosystem','O3GoRg'],['The Learning Courtyard','G1eaaa'],['The Social Hub','NryxY5'],['The Vaulted Canopy','zzPO1q'],['Monolithic Hearth','vzD2KA'],['Residence HM','rRkDgE'],['Apartment C.H','oAAJ3L'],['Mega-platform','rRmg9J'],['Emergence','dOXZNJ'],['Résonance','EVnYbe']];
   document.getElementById('vzwall').innerHTML=works.map(function(wk,i){var n=wk[0],h=wk[1];
-    var R=rng(n),g='',W=90,H=120,acc=i%3===0?'#ff4d00':'#bdbdbd',m=i%5;
-    if(m===0){for(var k=0;k<9;k++){var y=20+k*10;g+='<path d="M8 '+y+' Q45 '+(y-14-R()*10)+' 82 '+y+'" fill="none" stroke="'+acc+'" stroke-width=".8"/>';}}
-    else if(m===1){for(var a=0;a<6;a++)for(var b=0;b<8;b++)if(R()>.3)g+='<rect x="'+(8+a*13)+'" y="'+(10+b*12)+'" width="'+(6+R()*6).toFixed(1)+'" height="'+(5+R()*5).toFixed(1)+'" fill="none" stroke="'+acc+'" stroke-width=".7" stroke-opacity="'+(.3+R()*.7).toFixed(2)+'"/>';}
-    else if(m===2){for(var k=1;k<8;k++)g+='<circle cx="45" cy="55" r="'+(k*6+R()*3).toFixed(1)+'" fill="none" stroke="'+acc+'" stroke-width=".8" stroke-opacity="'+(1-k/9).toFixed(2)+'"/>';}
-    else if(m===3){for(var k=0;k<7;k++){var x=10+k*12;g+='<path d="M'+x+' 100 L'+x+' 50 Q'+(x+6)+' '+(30-R()*12)+' '+(x+12)+' 50 L'+(x+12)+' 100" fill="none" stroke="'+acc+'" stroke-width=".8"/>';}}
-    else {var px=45,py=10;for(var k=0;k<40;k++){var nx=px+(R()-.5)*22,ny=py+R()*6;g+='<line x1="'+px.toFixed(1)+'" y1="'+py.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="'+acc+'" stroke-width=".8"/>';px=Math.max(8,Math.min(82,nx));py=ny>100?10:ny;}}
+    var g=DRAW[i](),W=90,H=120;
     return '<a class="tile arch" href="https://www.artstation.com/artwork/'+h+'" target="_blank" rel="noopener" aria-label="'+esc(n)+' on ArtStation"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+g+'</svg><img src="media/vz/'+h+'.webp" alt="'+esc(n)+', render" loading="lazy"><span class="lab"><span>'+esc(n)+'</span><span class="arrow">↗</span></span></a>';
   }).join('');
 

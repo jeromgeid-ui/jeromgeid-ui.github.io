@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Jerome Eid — Portfolio</title>
+<script>try{if(localStorage.getItem("je-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
 <meta name="description" content="Jerome Eid, architect in Barcelona: BIM and complex project delivery, computational design and applied AI for the built environment.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeromgeid-ui.github.io/">
@@ -43,6 +44,36 @@ nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:
 .nav-links a:hover,.nav-links a.on{color:var(--accent)}
 .nav-about{font-weight:600;font-size:14.5px;color:var(--ink);transition:color .15s;margin-left:16px}
 .nav-about:hover,.nav-about.on{color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-r .nav-about{margin-left:0}
+.theme-btn{width:32px;height:32px;display:grid;place-items:center;background:none;border:1px solid var(--line2);color:var(--ink);cursor:pointer;padding:0;transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .i-moon{display:none}
+:root[data-theme="light"] .theme-btn .i-sun{display:none}
+:root[data-theme="light"] .theme-btn .i-moon{display:block}
+/* light theme */
+:root[data-theme="light"]{--bg:#f5f4f1;--tile:#ffffff;--ink:#121212;--muted:#5f5f5f;--dim:#9a9a9a;--line:#e3e1dc;--line2:#cbc8c1;--accent:#e84800;color-scheme:light}
+:root[data-theme="light"] nav{background:rgba(245,244,241,.9)}
+:root[data-theme="light"] .btn,:root[data-theme="light"] .btn:hover,:root[data-theme="light"] .sort button.on,:root[data-theme="light"] .cats button.on,:root[data-theme="light"] .np-go{color:#fff}
+:root[data-theme="light"] .np-go:hover{color:#fff}
+:root[data-theme="light"] .net{background:radial-gradient(ellipse at 45% 50%,#ffffff 0%,#f5f4f1 75%)}
+:root[data-theme="light"] .net-panel{background:rgba(255,255,255,.86)}
+:root[data-theme="light"] .nn{background:#fff;border-color:#e2e0db;color:#6f6f6f}
+:root[data-theme="light"] .nn i{color:#b0b0b0}
+:root[data-theme="light"] .nn.on{color:#121212}
+:root[data-theme="light"] .nn.hov{color:#000;border-color:#000}
+:root[data-theme="light"] .net-svg .base{stroke:#000;stroke-opacity:.09}
+:root[data-theme="light"] .net-svg .hov{stroke:#000;stroke-opacity:.5}
+:root[data-theme="light"] .net-svg .guide{stroke:#000;stroke-opacity:.07}
+:root[data-theme="light"] .net-svg .dot{fill:#c9c6bf}
+:root[data-theme="light"] .net-svg .pdot{fill:#cfccc5}
+:root[data-theme="light"] .np-txt{color:#333}
+:root[data-theme="light"] .sysa-col li{background:#faf9f7}
+:root[data-theme="light"] .ab-tool .lg,:root[data-theme="light"] .ab-tool .lg img{background:#f4f3f0}
+:root[data-theme="light"] .ab-tool .lg em{color:#333}
+:root[data-theme="light"] .det b{color:#fff}
+:root[data-theme="light"] .brief p{color:#333}
 .nav-cta{font-weight:600;font-size:14.5px}
 .nav-cta:hover{color:var(--accent)}
 .dots{color:var(--dim);letter-spacing:3px;margin-right:14px;font-size:12px}
@@ -364,7 +395,7 @@ body.cv .xh,body.cv .xy{opacity:1}
     <a href="#cat-comp">Computational design</a>
     <a href="#cat-arch">Architecture</a>
   </div>
-  <a class="nav-about" href="#about">About</a>
+  <span class="nav-r"><button class="theme-btn" type="button" aria-label="Switch to light mode" title="Light / dark"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><a class="nav-about" href="#about">About</a></span>
 </nav>
 
 <header class="hero" id="top">
@@ -1078,6 +1109,13 @@ body.cv .xh,body.cv .xy{opacity:1}
   matchMedia('(max-width:1100px)').addEventListener('change',function(){view(v0);});
   window.addEventListener('hashchange',function(){setTimeout(layout,50);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+})();
+</script>
+<script>
+/* light / dark switch, remembered per visitor */
+(function(){var b=document.querySelector('.theme-btn'),r=document.documentElement;if(!b)return;
+  function lab(){var l=r.getAttribute('data-theme')==='light';b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');}
+  lab();b.addEventListener('click',function(){var l=r.getAttribute('data-theme')!=='light';if(l)r.setAttribute('data-theme','light');else r.removeAttribute('data-theme');try{localStorage.setItem('je-theme',l?'light':'dark');}catch(e){}lab();});
 })();
 </script>
 </body></html>

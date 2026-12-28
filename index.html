@@ -60,7 +60,11 @@ nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:
 :root[data-theme="light"] .net{background:radial-gradient(ellipse at 45% 50%,#ffffff 0%,#f5f4f1 75%)}
 :root[data-theme="light"] .net-panel{background:rgba(255,255,255,.86)}
 :root[data-theme="light"] .nn{background:#fff;border-color:#e2e0db;color:#6f6f6f}
-:root[data-theme="light"] .nn i{color:#b0b0b0}
+:root[data-theme="light"] .nn i{color:#8a8a8a}
+:root[data-theme="light"]{--low:#2f8f5f;--med:#9a6a08;--high:#d63a24}
+:root[data-theme="light"] .btn.ghost{color:var(--ink)}
+:root[data-theme="light"] .btn.ghost:hover{color:var(--accent)}
+:root[data-theme="light"] .np-k .c,:root[data-theme="light"] .net-list li.on small,:root[data-theme="light"] .nn.on i{color:color-mix(in srgb,var(--c) 72%,#000)}
 :root[data-theme="light"] .nn.on{color:#121212}
 :root[data-theme="light"] .nn.hov{color:#000;border-color:#000}
 :root[data-theme="light"] .net-svg .base{stroke:#000;stroke-opacity:.09}

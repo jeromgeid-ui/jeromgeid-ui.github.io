@@ -41,6 +41,8 @@ nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:
 .nav-links a{color:var(--ink);transition:color .15s}
 .nav-links a sup{font:500 9.5px var(--f-mono);color:var(--muted);margin-left:2px}
 .nav-links a:hover,.nav-links a.on{color:var(--accent)}
+.nav-about{font-weight:600;font-size:14.5px;color:var(--ink);transition:color .15s;margin-left:16px}
+.nav-about:hover,.nav-about.on{color:var(--accent)}
 .nav-cta{font-weight:600;font-size:14.5px}
 .nav-cta:hover{color:var(--accent)}
 .dots{color:var(--dim);letter-spacing:3px;margin-right:14px;font-size:12px}
@@ -361,9 +363,8 @@ body.cv .xh,body.cv .xy{opacity:1}
     <a href="#cat-ai">Applied AI</a>
     <a href="#cat-comp">Computational design</a>
     <a href="#cat-arch">Architecture</a>
-    <a href="#about">About</a>
   </div>
-  <span aria-hidden="true"></span>
+  <a class="nav-about" href="#about">About</a>
 </nav>
 
 <header class="hero" id="top">
@@ -874,7 +875,7 @@ body.cv .xh,body.cv .xy{opacity:1}
   document.getElementById('more-count').textContent=more.length;
 
   /* nav: highlight the section in view */
-  var navA=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var navA=[].slice.call(document.querySelectorAll('.nav-links a, .nav-about'));
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navA.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
     navA.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s);});
@@ -957,7 +958,7 @@ body.cv .xh,body.cv .xy{opacity:1}
 <script>
 /* one project at a time: home shows the intro; a nav link shows only that section */
 (function(){
-  var cases=[].slice.call(document.querySelectorAll('main > .case')),hero=document.getElementById('top'),navA=[].slice.call(document.querySelectorAll('.nav-links a')),first=true;
+  var cases=[].slice.call(document.querySelectorAll('main > .case')),hero=document.getElementById('top'),navA=[].slice.call(document.querySelectorAll('.nav-links a, .nav-about')),first=true;
   function show(){
     var id=decodeURIComponent(location.hash.slice(1));
     if(id==='contact'){location.hash='about';return;}

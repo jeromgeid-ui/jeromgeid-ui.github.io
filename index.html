@@ -363,6 +363,9 @@ footer{padding-block:40px 28px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
 .foot .links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
 .foot .links a:hover{color:var(--accent)}
+.foot{position:relative}
+.foot .links{position:absolute;left:50%;top:calc(50% + 8px);transform:translate(-50%,-50%);gap:20px;flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:760px){.foot .links{position:static;transform:none;width:100%;justify-content:center}}
 .copy{font:500 12px var(--f-mono);background:none;border:1px solid var(--line2);color:var(--ink);padding:8px 12px;cursor:pointer}
 .copy:hover{border-color:var(--accent);color:var(--accent)}
 
